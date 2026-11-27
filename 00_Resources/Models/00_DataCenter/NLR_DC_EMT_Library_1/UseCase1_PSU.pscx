@@ -1,0 +1,2134 @@
+<project name="UseCase1_PSU" version="5.0.2" schema="" Target="EMTDC">
+  <paramlist name="Settings">
+    <param name="creator" value="wyan,1760308734" />
+    <param name="time_duration" value="10" />
+    <param name="time_step" value="100" />
+    <param name="sample_step" value="100" />
+    <param name="chatter_threshold" value=".001" />
+    <param name="branch_threshold" value=".0005" />
+    <param name="StartType" value="0" />
+    <param name="startup_filename" value="$(Namespace).snp" />
+    <param name="PlotType" value="0" />
+    <param name="output_filename" value="$(Namespace).out" />
+    <param name="SnapType" value="0" />
+    <param name="SnapTime" value="0.3" />
+    <param name="snapshot_filename" value="$(Namespace).snp" />
+    <param name="MrunType" value="0" />
+    <param name="Mruns" value="1" />
+    <param name="Scenario" value="" />
+    <param name="Advanced" value="14335" />
+    <param name="sparsity_threshold" value="200" />
+    <param name="Options" value="16" />
+    <param name="Build" value="18" />
+    <param name="Warn" value="0" />
+    <param name="Check" value="0" />
+    <param name="Debug" value="0" />
+    <param name="description" value="" />
+    <param name="revisor" value="sshah, 1786031190" />
+  </paramlist>
+  <Layers>
+    <Layer id="1050438375" classid="Layer" name="RegulatEX" state="Enabled">
+      <paramlist>
+        <param name="disabled_color" value="#FFC2C5CF" />
+        <param name="disabled_opacity" value="128" />
+        <param name="highlight_color" value="#FF7AFF76" />
+        <param name="highlight_opacity" value="100" />
+      </paramlist>
+      <ref link="529486638" />
+    </Layer>
+  </Layers>
+  <List classid="Settings">
+    <Settings classid="GraphFrameSettings" id="1120237897" link="208115937">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1116343247" link="2029472644">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="1442058008" link="403041206">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="435730318" link="1254311127">
+      <path>
+        <ref link="849799192" />
+        <ref link="1905388123" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="0.000000" />
+        <param name="xmax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1837866704" link="2101521632">
+      <path>
+        <ref link="849799192" />
+        <ref link="1905388123" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="1267082482" link="999204397">
+      <path>
+        <ref link="849799192" />
+        <ref link="1905388123" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1313973976" link="1770379326">
+      <path>
+        <ref link="849799192" />
+        <ref link="1905388123" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="174932742" link="116911418">
+      <path>
+        <ref link="849799192" />
+        <ref link="1905388123" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1670173720" link="1920851237">
+      <path>
+        <ref link="849799192" />
+        <ref link="1905388123" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="691991459" link="1253021205">
+      <path>
+        <ref link="849799192" />
+        <ref link="1905388123" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="127966503" link="2130308310">
+      <path>
+        <ref link="849799192" />
+        <ref link="1905388123" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1444942318" link="525262467">
+      <path>
+        <ref link="849799192" />
+        <ref link="465572529" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="0.000000" />
+        <param name="xmax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1731795650" link="1499273189">
+      <path>
+        <ref link="849799192" />
+        <ref link="465572529" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="881356258" link="1764228905">
+      <path>
+        <ref link="849799192" />
+        <ref link="465572529" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="451967733" link="1170637058">
+      <path>
+        <ref link="849799192" />
+        <ref link="465572529" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="25900353" link="424907737">
+      <path>
+        <ref link="849799192" />
+        <ref link="465572529" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="625544399" link="1877154722">
+      <path>
+        <ref link="849799192" />
+        <ref link="465572529" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="410841485" link="1429961840">
+      <path>
+        <ref link="849799192" />
+        <ref link="465572529" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="396919200" link="1879561592">
+      <path>
+        <ref link="849799192" />
+        <ref link="465572529" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1771494338" link="1453090522">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="754205981" link="1642060947">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="29302645" link="1888201103">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="861838945" link="729413880">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1936015105" link="1845544933">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="120124821" link="1553865389">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="540384397" link="1188925497">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1954798636" link="1992139356">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1633868907" link="586526889">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1309010219" link="2093456786">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="872519949" link="802238133">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1899914328" link="151052789">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1940682073" link="1460979376">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1648157692" link="1279115423">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="839896044" link="1962780731">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="442948143" link="678804847">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1298819034" link="953726281">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1272230353" link="735167604">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1949778685" link="1766597180">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1641250358" link="108776794">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="477117817" link="1685283596">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="803103537" link="967073412">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="640688473" link="898281222">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="438301234" link="1702197206">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1684996883" link="1385436202">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="843175571" link="1702644826">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="868446902" link="869723010">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="146262342" link="2028914009">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1521463303" link="1009115316">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="356302219" link="2030774899">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="181229077" link="279628978">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="741607194" link="2138608753">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="676595381" link="1815831192">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1979625591" link="236779245">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="418165817" link="202000371">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1870064260" link="1929014800">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="2030438554" link="983507439">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="392228938" link="1054906697">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1572368525" link="1817354487">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1384681585" link="149893752">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1984898514" link="1844650237">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1609577967" link="1655723358">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="229914357" link="1278070505">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1062727364" link="58522272">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="947929423" link="739477307">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="396803148" link="913781588">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="399253908" link="1528122258">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="245998099" link="577527220">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1808466072" link="1161164215">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1392008999" link="1225880140">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1501016852" link="1049490692">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="0.000000" />
+        <param name="ymax" value="1.200000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="538465367" link="855868227">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1359288092" link="1843045565">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="0.800000" />
+        <param name="ymax" value="1.200000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="340095671" link="1375961533">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="170451335" link="1102873947">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="230825296" link="802668312">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="649121602" link="534880684">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="547614090" link="5781454">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="2004364853" link="1270861517">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1697142119" link="1457363948">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1683704621" link="1254311127">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1684439312" link="1920851237">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1787428826" link="1770379326">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1569729848" link="2101521632">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1359496403" link="131579016">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="390246922" link="966265465">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1873228063" link="525262467">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="969122970" link="1877154722">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1647997705" link="1170637058">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1135344602" link="1499273189">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1589834562" link="2056111375">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="0.785256410256" />
+        <param name="xmax" value="1.37820512821" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="106220932" link="888623699">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-7.5" />
+        <param name="ymax" value="17.5" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1659189416" link="1185000665">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="2.0" />
+        <param name="ymax" value="16.0" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="100487627" link="1963080181">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+        <param name="visible_1" value="true" />
+        <param name="bold_1" value="true" />
+        <param name="style_1" value="false" />
+        <param name="count" value="1" />
+        <param name="name" value="io_A" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="128430299" link="795986657">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-0.2" />
+        <param name="ymax" value="1.2" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="2100086470" link="1031723941">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+        <param name="visible_1" value="true" />
+        <param name="bold_1" value="false" />
+        <param name="style_1" value="false" />
+        <param name="count" value="1" />
+        <param name="name" value="D" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="2057588841" link="11064636">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-50.0" />
+        <param name="ymax" value="50.0" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="1697209349" link="853305557">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="606783133" link="1853987995">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="360.0" />
+        <param name="ymax" value="500.0" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="1364086091" link="942552849">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+        <param name="visible_1" value="true" />
+        <param name="bold_1" value="true" />
+        <param name="style_1" value="false" />
+        <param name="count" value="1" />
+        <param name="name" value="Vdref_V" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1801491428" link="1966607632">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="610.169491525" />
+        <param name="ymax" value="8203.38983051" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="33077203" link="1311471914">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+        <param name="visible_1" value="true" />
+        <param name="bold_1" value="true" />
+        <param name="style_1" value="false" />
+        <param name="count" value="1" />
+        <param name="name" value="pcmd" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="1057934903" link="155830273">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="910261958" link="2132568080">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+      </paramlist>
+    </Settings>
+    <Settings classid="TraceSettings" id="431679284" link="572846092">
+      <path>
+        <ref link="849799192" />
+        <ref link="569645966" />
+      </path>
+      <paramlist>
+        <param name="active_1" value="true" />
+        <param name="bold_1" value="true" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1486510932" link="1752345802">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="2038132279" link="2100664808">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1470148743" link="1369804549">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1563201796" link="865401483">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="849554137" link="2086217582">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="747790067" link="1137127132">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1257290562" link="527276979">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1078256478" link="1152577272">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1273337140" link="653992649">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1053398253" link="826128797">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="880387688" link="1429008342">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="989004273" link="1752345802">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="2009318386" link="2100664808">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1027352655" link="865401483">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="885008326" link="2086217582">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-1.000000" />
+        <param name="ymax" value="1.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1775685721" link="1137127132">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="1494767659" link="527276979">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="716180431" link="1152577272">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="2039105065" link="653992649">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+    <Settings classid="GraphFrameSettings" id="1792997573" link="826128797">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="xmin" value="-1" />
+        <param name="xmax" value="1" />
+      </paramlist>
+    </Settings>
+    <Settings classid="OverlayGraphSettings" id="748577029" link="1429008342">
+      <path>
+        <ref link="849799192" />
+      </path>
+      <paramlist>
+        <param name="ymin" value="-2.000000" />
+        <param name="ymax" value="2.000000" />
+      </paramlist>
+    </Settings>
+  </List>
+  <bookmarks />
+  <GlobalSubstitutions name="Default">
+    <List classid="Sub" />
+    <List classid="ValueSet" />
+    <paramlist>
+      <param name="Current" value="" />
+    </paramlist>
+  </GlobalSubstitutions>
+  <definitions>
+    <Definition classid="StationDefn" name="DS" id="804884703" group="" url="" version="" build="" crc="65497839" view="false">
+      <paramlist name="">
+        <param name="Description" value="" />
+      </paramlist>
+      <schematic classid="StationCanvas">
+        <paramlist>
+          <param name="show_grid" value="0" />
+          <param name="size" value="0" />
+          <param name="orient" value="1" />
+          <param name="show_border" value="0" />
+          <param name="monitor_bus_voltage" value="0" />
+          <param name="show_signal" value="0" />
+          <param name="show_virtual" value="0" />
+          <param name="show_sequence" value="0" />
+          <param name="auto_sequence" value="1" />
+          <param name="bus_expand_x" value="8" />
+          <param name="bus_expand_y" value="8" />
+          <param name="bus_length" value="4" />
+        </paramlist>
+        <grouping />
+        <Wire classid="Branch" id="730353747" name="Main" x="180" y="180" w="66" h="82" orient="0" disable="false" defn="Main" recv="-1" send="-1" back="-1">
+          <vertex x="0" y="0" />
+          <vertex x="0" y="18" />
+          <vertex x="54" y="54" />
+          <vertex x="54" y="72" />
+          <User classid="UserCmp" id="849799192" name="UseCase1_PSU:Main" x="0" y="0" w="0" h="0" z="-1" orient="0" defn="UseCase1_PSU:Main" link="-1" q="4" disable="false">
+            <paramlist name="" link="-1" crc="4361682" />
+          </User>
+        </Wire>
+      </schematic>
+    </Definition>
+    <Definition classid="UserCmpDefn" name="Main" id="632448348" group="" url="" version="" build="" crc="49870144" view="false" date="1786031123">
+      <paramlist name="">
+        <param name="Description" value="" />
+      </paramlist>
+      <form name="" w="320" h="400" splitter="60" />
+      <graphics viewBox="-200 -200 200 200" size="2">
+        <Gfx classid="Graphics.Rectangle" id="1724866947" x="-36" y="-36" w="72" h="72">
+          <paramlist>
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="" />
+            <param name="fill_style" value="0" />
+            <param name="fill_fg" value="Black" />
+            <param name="fill_bg" value="Black" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Text" id="1569351628" x="0" y="0">
+          <paramlist>
+            <param name="text" value="%:Name" />
+            <param name="anchor" value="0" />
+            <param name="full_font" value="Tahoma, 13world" />
+            <param name="angle" value="0" />
+            <param name="color" value="Black" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Gfx>
+      </graphics>
+      <schematic classid="UserCanvas">
+        <paramlist>
+          <param name="show_grid" value="1" />
+          <param name="size" value="0" />
+          <param name="orient" value="1" />
+          <param name="show_border" value="1" />
+          <param name="monitor_bus_voltage" value="0" />
+          <param name="show_signal" value="0" />
+          <param name="show_virtual" value="0" />
+          <param name="show_sequence" value="0" />
+          <param name="auto_sequence" value="1" />
+          <param name="bus_expand_x" value="8" />
+          <param name="bus_expand_y" value="8" />
+          <param name="bus_length" value="4" />
+          <param name="show_terminals" value="0" />
+          <param name="virtual_filter" value="" />
+          <param name="animation_freq" value="500" />
+        </paramlist>
+        <grouping />
+        <User classid="UserCmp" defn="master:source_1" id="1228600250" x="36" y="144" w="39" h="80" z="1" orient="7" link="-1" layer="" q="4" disable="false">
+          <paramlist link="-1" name="" crc="49505675">
+            <param name="Name" value="Source1" />
+            <param name="Type" value="6" />
+            <param name="Grnd" value="0" />
+            <param name="Spec" value="0" />
+            <param name="Cntrl" value="0" />
+            <param name="AC" value="1" />
+            <param name="Vm" value="0.277 [kV]" />
+            <param name="Tc" value="0.0 [s]" />
+            <param name="Ph" value="0.0 [deg]" />
+            <param name="f" value="60.0 [Hz]" />
+            <param name="P" value="0.0 [MW]" />
+            <param name="Q" value="0.0 [MVAR]" />
+            <param name="R" value="1.0 [ohm]" />
+            <param name="Rs" value="1.0 [ohm]" />
+            <param name="Rp" value="1.0 [ohm]" />
+            <param name="Lp" value="0.1 [H]" />
+            <param name="R_" value="1.0 [ohm]" />
+            <param name="L" value="0.1 [H]" />
+            <param name="C" value="1.0 [uF]" />
+            <param name="L_" value="0.1 [H]" />
+            <param name="C_" value="1.0 [uF]" />
+            <param name="CUR" value="" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" defn="master:ground" id="1796453571" x="36" y="216" w="26" h="34" z="0" orient="1" link="-1" layer="" q="4" disable="false">
+          <paramlist link="-1" name="" crc="28206164" />
+        </User>
+        <Wire classid="WireOrthogonal" id="1459513879" name="" x="36" y="108" w="64" h="28" orient="0" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="0" y="-18" />
+          <vertex x="54" y="-18" />
+        </Wire>
+        <Wire classid="WireOrthogonal" id="1316972943" name="" x="36" y="180" w="10" h="46" orient="0" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="0" y="36" />
+        </Wire>
+        <Wire classid="WireOrthogonal" id="740167756" name="" x="36" y="198" w="154" h="82" orient="0" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="144" y="0" />
+          <vertex x="144" y="-72" />
+        </Wire>
+        <User classid="UserCmp" defn="master:multimeter" id="308643600" x="108" y="90" w="44" h="54" z="10" orient="0" link="-1" q="4" disable="false">
+          <paramlist link="-1" name="" crc="27440011">
+            <param name="MeasI" value="1" />
+            <param name="MeasV" value="0" />
+            <param name="MeasP" value="1" />
+            <param name="MeasQ" value="1" />
+            <param name="RMS" value="1" />
+            <param name="MeasPh" value="0" />
+            <param name="S" value="0.001 [MVA]" />
+            <param name="BaseV" value="1.0 [kV]" />
+            <param name="TS" value="0.001 [s]" />
+            <param name="Freq" value="60.0 [Hz]" />
+            <param name="Dis" value="1" />
+            <param name="CurI" value="Iin" />
+            <param name="VolI" value="" />
+            <param name="P" value="PL1" />
+            <param name="Q" value="QL1" />
+            <param name="Vrms" value="" />
+            <param name="Ph" value="" />
+            <param name="hide1" value="0" />
+            <param name="hide2" value="0" />
+            <param name="Pd" value="0.0" />
+            <param name="Qd" value="0.0" />
+            <param name="Vd" value="0.0" />
+            <param name="IRMS" value="0" />
+            <param name="BaseA" value="1.0" />
+            <param name="Crms" value="" />
+            <param name="Name" value="" />
+            <param name="VolILL" value="" />
+          </paramlist>
+        </User>
+        <Wire classid="WireOrthogonal" id="1226373647" name="" x="126" y="90" w="64" h="10" orient="0" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="54" y="0" />
+        </Wire>
+        <User classid="UserCmp" id="569645966" name="NLR_DC_Library:TotemPole_PFC_SWT" x="234" y="108" w="106" h="58" z="50" orient="0" defn="NLR_DC_Library:TotemPole_PFC_SWT" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="83950984">
+            <param name="Pref" value="PrefkW" />
+            <param name="Vd_ref" value="0.45" />
+            <param name="ModelType" value="0" />
+            <param name="Kpv" value="29.9895" />
+            <param name="Kpi" value="0.0148" />
+            <param name="Tiv" value="5.307e-4" />
+            <param name="RelDC" value="0.1" />
+            <param name="Tii" value="0.0021" />
+            <param name="L" value="0.0003" />
+            <param name="C" value="0.0015" />
+            <param name="LoadType" value="1" />
+            <param name="Pstrt" value="2" />
+            <param name="RelLoad" value="1" />
+            <param name="Vin" value="0.277" />
+          </paramlist>
+          <paramlist name="" link="2056111375">
+            <param name="xmin" value="0.000000" />
+            <param name="xmax" value="1.000000" />
+          </paramlist>
+          <paramlist name="" link="1853987995">
+            <param name="ymin" value="-2.000000" />
+            <param name="ymax" value="2.000000" />
+          </paramlist>
+          <paramlist name="" link="11064636">
+            <param name="ymin" value="-2.000000" />
+            <param name="ymax" value="2.000000" />
+          </paramlist>
+          <paramlist name="" link="795986657">
+            <param name="ymin" value="-2.000000" />
+            <param name="ymax" value="2.000000" />
+          </paramlist>
+          <paramlist name="" link="1185000665">
+            <param name="ymin" value="-2.000000" />
+            <param name="ymax" value="2.000000" />
+          </paramlist>
+          <paramlist name="" link="888623699">
+            <param name="ymin" value="-2.000000" />
+            <param name="ymax" value="2.000000" />
+          </paramlist>
+          <paramlist name="" link="1239352989">
+            <param name="xmin" value="0.000000" />
+            <param name="xmax" value="1.000000" />
+          </paramlist>
+          <paramlist name="" link="1544002382">
+            <param name="ymin" value="-2.0" />
+            <param name="ymax" value="2.0" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" name="master:pgb" id="529486638" x="306" y="288" w="57" h="40" z="40" orient="0" defn="master:pgb" link="-1" q="4" disable="false">
+          <paramlist link="-1" name="" crc="55341900">
+            <param name="Name" value="PrefkW" />
+            <param name="Group" value="" />
+            <param name="UseSignalName" value="1" />
+            <param name="Display" value="1" />
+            <param name="Scale" value="1.0" />
+            <param name="Units" value="MW" />
+            <param name="mrun" value="0" />
+            <param name="Pol" value="0" />
+            <param name="Max" value="2.0" />
+            <param name="Min" value="-2.0" />
+            <param name="enab" value="1" />
+          </paramlist>
+          <paramlist name="global_address">
+            <param name="gaddress" value="100663297" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" defn="master:gain" id="2096558720" x="198" y="288" w="80" h="36" z="30" orient="0" link="-1" q="4" disable="false">
+          <paramlist link="-1" name="" crc="34173863">
+            <param name="G" value="5.5" />
+            <param name="COM" value="Gain" />
+            <param name="Dim" value="1" />
+            <param name="Name" value="" />
+            <param name="DPath" value="1" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="636253624" name="master:datalabel" x="270" y="288" w="46" h="23" z="1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="127230955">
+            <param name="Name" value="PrefkW" />
+          </paramlist>
+        </User>
+        <Wire classid="WireOrthogonal" id="804769404" name="" x="234" y="288" w="82" h="10" orient="0" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="72" y="0" />
+        </Wire>
+        <User classid="UserCmp" defn="master:const" id="498217431" x="126" y="288" w="76" h="22" z="20" orient="0" link="-1" q="4" disable="false">
+          <paramlist link="-1" name="" crc="10628662">
+            <param name="Name" value="" />
+            <param name="Value" value="1" />
+            <param name="Dim" value="1" />
+          </paramlist>
+        </User>
+        <Sticky classid="Sticky" x="288" y="162" w="324" h="72" id="2040807822">
+          <paramlist>
+            <param name="font" value="2" />
+            <param name="align" value="1" />
+            <param name="style" value="1" />
+            <param name="arrows" value="16" />
+            <param name="fg_color" value="0" />
+            <param name="bg_color" value="65535" />
+            <param name="full_font" value="Tahoma, 12pt" />
+            <param name="opacity" value="25" />
+            <param name="fg_color_adv" value="#FF000000" />
+            <param name="bg_color_adv" value="#FFFFFF00" />
+            <param name="hl_color_adv" value="#FFFFFF00" />
+            <param name="bdr_color_adv" value="#FF95918C" />
+          </paramlist><![CDATA[PSU
+5.5 kW, 277 Vac (1-Ph)]]></Sticky>
+      </schematic>
+    </Definition>
+    <Definition classid="UserCmpDefn" name="PI_AntiWindUp" group="" url="" version="" build="" crc="76548685" instances="10" key="" view="false" date="1762981406" id="1530409822">
+      <paramlist name="">
+        <param name="Description" value="" />
+      </paramlist>
+      <form name="" w="320" h="400" splitter="60">
+        <category name="Configuration" visible="true">
+          <cond />
+          <parameter desc="Name" name="Name" group="" type="Text" helpmode="Append" allowemptystr="True">
+            <value />
+            <cond />
+            <help />
+            <regex />
+            <error_msg />
+          </parameter>
+          <parameter desc="Proportional gain Kp" name="Kp" group="PI parameters" unit="" min="0" max="+1e+308" content_type="Variable" type="Real" helpmode="Append" intent="Input" dim="1">
+            <value><![CDATA[1]]></value>
+            <cond />
+            <help />
+          </parameter>
+          <parameter desc="Integrator time constant" name="Ti" group="PI parameters" unit="s" min="1e-20" max="+1e+308" content_type="Variable" type="Real" helpmode="Append" intent="Input" dim="1">
+            <value><![CDATA[0.01 [s]]]></value>
+            <cond />
+            <help />
+          </parameter>
+          <parameter desc="Anti wind-up gain" name="Kaw" group="PI parameters" unit="" min="0" max="+1e+308" content_type="Variable" type="Real" helpmode="Append" intent="Input" dim="1">
+            <value><![CDATA[1]]></value>
+            <cond />
+            <help />
+          </parameter>
+          <parameter desc="Maximum output limit" name="MaxOut" group="Limits" unit="" min="-1e308" max="+1e+308" content_type="Variable" type="Real" helpmode="Append" intent="Input" dim="1">
+            <value><![CDATA[100]]></value>
+            <cond />
+            <help />
+          </parameter>
+          <parameter desc="Minimum output limit" name="MinOut" group="Limits" unit="" min="-1e+308" max="+1e+308" content_type="Variable" type="Real" helpmode="Append" intent="Input" dim="1">
+            <value><![CDATA[-100]]></value>
+            <cond />
+            <help />
+          </parameter>
+        </category>
+      </form>
+      <schematic classid="UserCanvas" zoomlevel="6" scrollx="0" scrolly="180">
+        <paramlist>
+          <param name="show_grid" value="0" />
+          <param name="size" value="0" />
+          <param name="orient" value="1" />
+          <param name="show_border" value="0" />
+          <param name="monitor_bus_voltage" value="0" />
+          <param name="show_signal" value="0" />
+          <param name="show_virtual" value="0" />
+          <param name="show_sequence" value="0" />
+          <param name="auto_sequence" value="1" />
+          <param name="virtual_filter" value="" />
+          <param name="show_terminals" value="0" />
+          <param name="animation_freq" value="500" />
+        </paramlist>
+        <User classid="UserCmp" name="master:import" id="829184838" x="288" y="270" w="58" h="25" z="60" orient="0" defn="master:import" link="-1" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="117509081">
+            <param name="Name" value="In" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" name="master:import" id="1890461617" x="756" y="522" w="64" h="25" z="100" orient="0" defn="master:import" link="-1" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="117509081">
+            <param name="Name" value="Rst" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" name="master:export" id="285663137" x="1098" y="270" w="66" h="24" z="230" orient="4" defn="master:export" link="-1" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="68967217">
+            <param name="Name" value="Out" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" defn="master:hardlimit" id="235767146" x="900" y="270" w="80" h="59" z="210" orient="0" link="-1" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="16843219">
+            <param name="UL" value="MaxOut" />
+            <param name="LL" value="MinOut" />
+            <param name="COM" value="Hard_Limit" />
+            <param name="Dim" value="1" />
+            <param name="Limit" value="0" />
+            <param name="Name" value="" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" name="master:sumjct" id="1066642505" x="828" y="270" w="80" h="61" z="180" orient="6" link="-1" defn="master:sumjct" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="16672553">
+            <param name="DPath" value="1" />
+            <param name="A" value="0" />
+            <param name="B" value="1" />
+            <param name="C" value="0" />
+            <param name="D" value="1" />
+            <param name="E" value="0" />
+            <param name="F" value="0" />
+            <param name="G" value="0" />
+            <param name="Name" value="" />
+            <param name="Dim" value="1" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" name="master:gain" id="1886112282" x="756" y="270" w="80" h="36" z="140" orient="0" link="-1" defn="master:gain" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="34173863">
+            <param name="G" value="Kp" />
+            <param name="COM" value="Gain" />
+            <param name="Dim" value="1" />
+            <param name="DPath" value="1" />
+            <param name="Name" value="" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" defn="master:integral" id="1433071427" x="792" y="450" w="80" h="73" z="170" orient="0" link="-1" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="126573893">
+            <param name="Extrn" value="0" />
+            <param name="Reset" value="1" />
+            <param name="Mthd" value="0" />
+            <param name="noname5" value="" />
+            <param name="INTR" value="0" />
+            <param name="INTCLR" value="0" />
+            <param name="T" value="1" />
+            <param name="Yo" value="0.0" />
+            <param name="YRst" value="0.0" />
+            <param name="YHi" value="MaxOut" />
+            <param name="YLo" value="MinOut" />
+            <param name="Name" value="" />
+          </paramlist>
+        </User>
+        <Wire classid="WireOrthogonal" name="" x="936" y="270" w="136" h="10" orient="0" id="1899963504" layer="" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="126" y="0" />
+        </Wire>
+        <Wire classid="WireOrthogonal" name="" x="792" y="522" w="10" h="46" orient="0" id="1569981110" layer="" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="0" y="-36" />
+        </Wire>
+        <Wire classid="WireOrthogonal" name="" x="576" y="450" w="82" h="10" orient="0" id="392640741" layer="" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="72" y="0" />
+        </Wire>
+        <Wire classid="WireOrthogonal" name="" x="324" y="270" w="100" h="10" orient="0" id="644917901" layer="" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="90" y="0" />
+        </Wire>
+        <Wire classid="WireOrthogonal" name="" x="378" y="450" w="46" h="190" orient="0" id="292939051" layer="" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="-36" y="0" />
+          <vertex x="-36" y="-180" />
+        </Wire>
+        <Sticky classid="Sticky" x="18" y="396" w="198" h="54" colors="10526880, 15792890" id="1360809509" layer="">
+          <paramlist>
+            <param name="font" value="1" />
+            <param name="align" value="0" />
+            <param name="style" value="1" />
+            <param name="fg_color" value="4210816" />
+            <param name="bg_color" value="16777215" />
+            <param name="arrows" value="0" />
+            <param name="full_font" value="Tahoma, 9pt" />
+            <param name="opacity" value="25" />
+            <param name="fg_color_adv" value="#FF804040" />
+            <param name="bg_color_adv" value="#FFFFFFFF" />
+            <param name="hl_color_adv" value="#FFFFFF00" />
+            <param name="bdr_color_adv" value="#FF95918C" />
+          </paramlist><![CDATA[Freeze the integrator when 'Frz = 1' or when the output hits either of the limits:]]></Sticky>
+        <Wire classid="WireOrthogonal" name="" x="828" y="450" w="10" h="154" orient="0" id="767468139" layer="" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="0" y="-144" />
+        </Wire>
+        <User classid="UserCmp" name="master:import" id="1523543212" x="198" y="54" w="61" h="25" z="10" orient="0" defn="master:import" link="-1" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="117509081">
+            <param name="Name" value="Kp" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" name="master:import" id="731124087" x="198" y="72" w="57" h="25" z="20" orient="0" defn="master:import" link="-1" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="117509081">
+            <param name="Name" value="Ti" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" name="master:import" id="1558942017" x="198" y="126" w="89" h="25" z="40" orient="0" defn="master:import" link="-1" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="117509081">
+            <param name="Name" value="MaxOut" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" name="master:import" id="1684529839" x="198" y="144" w="86" h="25" z="50" orient="0" defn="master:import" link="-1" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="117509081">
+            <param name="Name" value="MinOut" />
+          </paramlist>
+        </User>
+        <Sticky classid="Sticky" x="486" y="306" w="144" h="54" colors="10526880, 15792890" id="2140647926" layer="">
+          <paramlist>
+            <param name="font" value="1" />
+            <param name="align" value="0" />
+            <param name="style" value="1" />
+            <param name="fg_color" value="16744448" />
+            <param name="bg_color" value="16777215" />
+            <param name="arrows" value="50" />
+            <param name="full_font" value="Tahoma, 9pt" />
+            <param name="opacity" value="25" />
+            <param name="fg_color_adv" value="#FF0080FF" />
+            <param name="bg_color_adv" value="#FFFFFFFF" />
+            <param name="hl_color_adv" value="#FFFFFF00" />
+            <param name="bdr_color_adv" value="#FF95918C" />
+          </paramlist><![CDATA[If Rst = 1 then reset.]]></Sticky>
+        <User classid="UserCmp" defn="master:mult" id="465910689" x="450" y="270" w="80" h="56" z="130" orient="6" link="-1" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="29714769">
+            <param name="DPath" value="1" />
+            <param name="Name" value="" />
+            <param name="Dim" value="1" />
+          </paramlist>
+        </User>
+        <Wire classid="WireOrthogonal" name="" x="486" y="270" w="244" h="10" orient="0" id="1901221745" layer="" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="234" y="0" />
+        </Wire>
+        <User classid="UserCmp" name="master:datalabel" id="7140473" x="324" y="216" w="22" h="23" z="1" orient="0" defn="master:datalabel" link="-1" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="127230955">
+            <param name="Name" value="Rst" />
+          </paramlist>
+        </User>
+        <Wire classid="WireOrthogonal" name="" x="414" y="216" w="46" h="28" orient="0" id="726486786" layer="" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="36" y="0" />
+          <vertex x="36" y="18" />
+        </Wire>
+        <User classid="UserCmp" name="master:inv" id="1615554345" x="342" y="216" w="44" h="25" z="110" orient="6" defn="master:inv" link="-1" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="58931267">
+            <param name="INTR" value="0" />
+            <param name="Name" value="" />
+          </paramlist>
+        </User>
+        <Wire classid="WireOrthogonal" name="" x="324" y="216" w="28" h="10" orient="0" id="1014000485" layer="" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="18" y="0" />
+        </Wire>
+        <User classid="UserCmp" name="master:sumjct" id="1502441128" x="864" y="594" w="80" h="61" z="190" orient="4" link="-1" defn="master:sumjct" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="16672553">
+            <param name="DPath" value="1" />
+            <param name="A" value="0" />
+            <param name="B" value="-1" />
+            <param name="C" value="0" />
+            <param name="D" value="1" />
+            <param name="E" value="0" />
+            <param name="F" value="0" />
+            <param name="G" value="0" />
+            <param name="Name" value="" />
+            <param name="Dim" value="1" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" name="master:sumjct" id="2122711578" x="540" y="450" w="80" h="61" z="150" orient="6" link="-1" defn="master:sumjct" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="16672553">
+            <param name="DPath" value="1" />
+            <param name="A" value="0" />
+            <param name="B" value="1" />
+            <param name="C" value="0" />
+            <param name="D" value="1" />
+            <param name="E" value="0" />
+            <param name="F" value="0" />
+            <param name="G" value="0" />
+            <param name="Name" value="" />
+            <param name="Dim" value="1" />
+          </paramlist>
+        </User>
+        <Wire classid="WireOrthogonal" id="923305061" name="" x="684" y="594" w="154" h="118" orient="0" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="-144" y="0" />
+          <vertex x="-144" y="-108" />
+        </Wire>
+        <Wire classid="WireOrthogonal" id="474510696" name="" x="1044" y="594" w="10" h="334" orient="0" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="0" y="-324" />
+        </Wire>
+        <Wire classid="WireOrthogonal" id="723040000" name="" x="900" y="594" w="154" h="10" orient="0" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="144" y="0" />
+        </Wire>
+        <Wire classid="WireOrthogonal" id="820680138" name="" x="864" y="558" w="10" h="298" orient="0" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="0" y="-288" />
+        </Wire>
+        <User classid="UserCmp" defn="master:select" id="857505593" x="684" y="450" w="82" h="91" z="160" orient="0" link="-1" q="4" disable="false">
+          <paramlist link="-1" name="" crc="108938206">
+            <param name="A" value="1" />
+            <param name="DPath" value="1" />
+            <param name="COM" value="Selector" />
+            <param name="Dim" value="1" />
+            <param name="Name" value="" />
+          </paramlist>
+        </User>
+        <Wire classid="WireOrthogonal" id="2057414043" name="" x="720" y="450" w="46" h="10" orient="0" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="36" y="0" />
+        </Wire>
+        <Wire classid="WireOrthogonal" id="36388952" name="" x="684" y="486" w="10" h="46" orient="0" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="0" y="36" />
+        </Wire>
+        <User classid="UserCmp" name="master:datalabel" id="538743473" x="684" y="522" w="18" h="23" z="1" orient="0" defn="master:datalabel" link="-1" q="4" disable="false">
+          <paramlist link="-1" name="" crc="127230955">
+            <param name="Name" value="frz" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" name="master:const" id="1269135246" x="612" y="414" w="76" h="22" z="70" orient="0" defn="master:const" link="-1" q="4" disable="false">
+          <paramlist link="-1" name="" crc="10628662">
+            <param name="Name" value="" />
+            <param name="Value" value="0.0" />
+            <param name="Dim" value="1" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" name="master:import" id="875052333" x="198" y="90" w="70" h="25" z="30" orient="0" defn="master:import" link="-1" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="117509081">
+            <param name="Name" value="Kaw" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" name="master:gain" id="635991870" x="720" y="594" w="80" h="36" z="200" orient="4" link="-1" defn="master:gain" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="34173863">
+            <param name="G" value="Kaw" />
+            <param name="COM" value="Gain" />
+            <param name="Dim" value="1" />
+            <param name="DPath" value="1" />
+            <param name="Name" value="" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" defn="master:unity" id="1641270108" x="414" y="216" w="44" h="21" z="120" orient="0" link="-1" q="4" disable="false">
+          <paramlist link="-1" name="" crc="65785874">
+            <param name="IType" value="1" />
+            <param name="OType" value="2" />
+            <param name="Dim" value="1" />
+            <param name="Name" value="" />
+            <param name="CmplxParts" value="0" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" name="master:pgb" id="492221626" x="540" y="594" w="41" h="40" z="220" orient="4" defn="master:pgb" link="-1" q="4" disable="false">
+          <paramlist link="-1" name="" crc="55341900">
+            <param name="Name" value="fb" />
+            <param name="Group" value="" />
+            <param name="UseSignalName" value="0" />
+            <param name="enab" value="1" />
+            <param name="Display" value="1" />
+            <param name="Scale" value="1.0" />
+            <param name="Units" value="" />
+            <param name="mrun" value="0" />
+            <param name="Pol" value="0" />
+            <param name="Max" value="2.0" />
+            <param name="Min" value="-2.0" />
+          </paramlist>
+        </User>
+        <Frame classid="GraphFrame" id="746321522" name="frame" x="216" y="792" w="576" h="288" link="-1">
+          <paramlist link="-1" name="">
+            <param name="Icon" value="-1,0" />
+            <param name="state" value="1" />
+            <param name="title" value="$(GROUP) : Graphs" />
+            <param name="XLabel" value="sec" />
+            <param name="Pan" value="false,75" />
+            <param name="markers" value="false" />
+            <param name="glyphs" value="false" />
+            <param name="ticks" value="false" />
+            <param name="grid" value="false" />
+            <param name="yinter" value="false" />
+            <param name="xinter" value="false" />
+            <param name="snapaperture" value="false" />
+            <param name="dynaperture" value="true" />
+            <param name="minorgrids" value="false" />
+            <param name="lockmarkers" value="false" />
+            <param name="deltareadout" value="false" />
+            <param name="xmarker" value="0" />
+            <param name="omarker" value="0" />
+            <param name="pan_enable" value="false" />
+            <param name="pan_amount" value="75" />
+          </paramlist>
+          <paramlist link="746321522" name="">
+            <param name="xmin" value="0.0" />
+            <param name="xmax" value="1.0" />
+          </paramlist>
+          <Graph classid="OverlayGraph" id="1546519505" link="-1">
+            <paramlist link="-1" name="">
+              <param name="title" value="" />
+              <param name="units" value="" />
+              <param name="gridvalue" value="0.5" />
+              <param name="yintervalue" value="0" />
+              <param name="grid" value="true" />
+              <param name="ticks" value="false" />
+              <param name="glyphs" value="false" />
+              <param name="yinter" value="true" />
+              <param name="xinter" value="true" />
+              <param name="marker" value="false" />
+              <param name="trigger" value="false" />
+              <param name="autocolor" value="false" />
+              <param name="invertcolor" value="false" />
+              <param name="crosshair" value="false" />
+              <param name="manualscale" value="false" />
+              <param name="autoframe" value="10" />
+              <param name="grid_color" value="#FF95908C" />
+              <param name="curve_colours" value="Navy;Green;Maroon;Teal;Purple;Brown" />
+              <param name="curve_colours2" value="Blue;Lime;Red;Aqua;Fuchsia;Yellow" />
+            </paramlist>
+            <paramlist link="1546519505" name="">
+              <param name="ymin" value="-1" />
+              <param name="ymax" value="1" />
+            </paramlist>
+            <Curve classid="Curve" id="1329164966" name="fb" link="492221626" color="0" bold="0" show="-1" mode="0" gradient="false" transparency="255" thresh="0.5" above="High" below="Low" style="0">
+              <path />
+            </Curve>
+          </Graph>
+        </Frame>
+        <grouping />
+        <Wire classid="WireOrthogonal" id="784948970" name="" x="756" y="594" w="82" h="10" orient="0" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="72" y="0" />
+        </Wire>
+        <Wire classid="WireOrthogonal" id="403617870" name="" x="450" y="450" w="64" h="10" orient="0" disable="false">
+          <vertex x="0" y="0" />
+          <vertex x="54" y="0" />
+        </Wire>
+        <User classid="UserCmp" defn="master:div" id="627944854" x="414" y="450" w="80" h="59" z="80" orient="0" link="-1" q="4" disable="false">
+          <paramlist link="-1" name="" crc="74852640">
+            <param name="Dim" value="1" />
+            <param name="Name" value="" />
+            <param name="DPath" value="1" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" name="master:datalabel" id="305993748" x="414" y="486" w="16" h="23" z="1" orient="0" defn="master:datalabel" link="-1" q="4" layer="" disable="false">
+          <paramlist link="-1" name="" crc="127230955">
+            <param name="Name" value="Ti" />
+          </paramlist>
+        </User>
+        <User classid="UserCmp" id="208821953" name="master:const" x="648" y="522" w="76" h="22" z="90" orient="0" defn="master:const" link="-1" q="4" disable="false">
+          <paramlist name="" link="-1" crc="10628662">
+            <param name="Name" value="" />
+            <param name="Value" value="0" />
+            <param name="Dim" value="1" />
+          </paramlist>
+        </User>
+      </schematic>
+      <references>
+        <using namespace="master" />
+      </references>
+      <svg viewBox="-200 -200 200 200" size="4">
+        <port model="Transfer" name="In" x="-36" y="0" dim="1" mode="Input" type="Real" internal="false"><![CDATA[true]]></port>
+        <port model="Transfer" name="Out" x="36" y="0" dim="1" mode="Output" type="Real" internal="false"><![CDATA[true]]></port>
+        <port model="Transfer" name="frz" x="0" y="36" dim="1" mode="Input" type="Integer" internal="false"><![CDATA[true]]></port>
+        <port model="Transfer" name="Rst" x="0" y="-36" dim="1" mode="Input" type="Integer" internal="false"><![CDATA[true]]></port>
+        <cond><![CDATA[true]]></cond>
+        <rect x="-23" y="-19" height="42" width="42" stroke="Gray" stroke-width="0.2" stroke-dasharray="None" port="" fill-style="Solid" fill-fg="Gray" fill-bg="Black" />
+        <rect x="-21" y="-21" height="42" width="42" stroke="Blue" stroke-width="0.6" stroke-dasharray="None" port="" fill-style="Solid" fill-fg="Aqua" fill-bg="Black" />
+        <text x="0" y="1" stroke="Black" font-size="Small" text-anchor="Middle"><![CDATA[PI]]></text>
+        <line x1="-36" y1="0" x2="-21" y2="0" stroke="Black" stroke-width="0.2" stroke-dasharray="None" port="" />
+        <line x1="-26" y1="-5" x2="-21" y2="0" stroke="Black" stroke-width="0.2" stroke-dasharray="None" port="" />
+        <line x1="-26" y1="5" x2="-21" y2="0" stroke="Black" stroke-width="0.2" stroke-dasharray="None" port="" />
+        <text x="-31" y="-6" stroke="Black" font-size="Small" text-anchor="Middle"><![CDATA[In]]></text>
+        <line x1="36" y1="0" x2="21" y2="0" stroke="Black" stroke-width="0.2" stroke-dasharray="None" port="" />
+        <text x="32" y="-5" stroke="Black" font-size="Small" text-anchor="Middle"><![CDATA[Out]]></text>
+        <line x1="0" y1="36" x2="0" y2="21" stroke="Black" stroke-width="0.2" stroke-dasharray="None" port="" />
+        <line x1="-5" y1="26" x2="0" y2="21" stroke="Black" stroke-width="0.2" stroke-dasharray="None" port="" />
+        <line x1="5" y1="26" x2="0" y2="21" stroke="Black" stroke-width="0.2" stroke-dasharray="None" port="" />
+        <text x="-14" y="33" stroke="Black" font-size="Small" text-anchor="Middle"><![CDATA[Frz]]></text>
+        <line x1="0" y1="-36" x2="0" y2="-21" stroke="Black" stroke-width="0.2" stroke-dasharray="None" port="" />
+        <line x1="5" y1="-26" x2="0" y2="-21" stroke="Black" stroke-width="0.2" stroke-dasharray="None" port="" />
+        <line x1="-5" y1="-26" x2="0" y2="-21" stroke="Black" stroke-width="0.2" stroke-dasharray="None" port="" />
+        <text x="-15" y="-27" stroke="Black" font-size="Small" text-anchor="Middle"><![CDATA[Rst]]></text>
+      </svg>
+      <graphics size="4">
+        <paramlist>
+          <param name="show_border" value="0" />
+          <param name="show_grid" value="0" />
+          <param name="size" value="0" />
+          <param name="orient" value="1" />
+        </paramlist>
+        <Port id="1416822734" classid="Port" x="-36" y="0">
+          <paramlist>
+            <param name="name" value="In" />
+            <param name="internal" value="false" />
+            <param name="cond" value="true" />
+            <param name="mode" value="1" />
+            <param name="datatype" value="3" />
+            <param name="electype" value="0" />
+            <param name="dim" value="1" />
+          </paramlist>
+        </Port>
+        <Port id="472911900" classid="Port" x="36" y="0">
+          <paramlist>
+            <param name="name" value="Out" />
+            <param name="internal" value="false" />
+            <param name="cond" value="true" />
+            <param name="mode" value="2" />
+            <param name="datatype" value="3" />
+            <param name="electype" value="0" />
+            <param name="dim" value="1" />
+          </paramlist>
+        </Port>
+        <Port id="81112743" classid="Port" x="0" y="-36">
+          <paramlist>
+            <param name="name" value="Rst" />
+            <param name="internal" value="false" />
+            <param name="cond" value="true" />
+            <param name="mode" value="1" />
+            <param name="datatype" value="2" />
+            <param name="electype" value="0" />
+            <param name="dim" value="1" />
+          </paramlist>
+        </Port>
+        <Gfx classid="Graphics.Rectangle" id="1102671373" x="-23" y="-19" w="42" h="42">
+          <paramlist>
+            <param name="color" value="Gray" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="" />
+            <param name="fill_style" value="1" />
+            <param name="fill_fg" value="Gray" />
+            <param name="fill_bg" value="Black" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Rectangle" id="949262051" x="-21" y="-21" w="42" h="42">
+          <paramlist>
+            <param name="color" value="Blue" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="2" />
+            <param name="port" value="" />
+            <param name="fill_style" value="1" />
+            <param name="fill_fg" value="Aqua" />
+            <param name="fill_bg" value="Black" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Text" id="235595147" x="0" y="1">
+          <paramlist>
+            <param name="color" value="Black" />
+            <param name="font_size" value="0" />
+            <param name="full_font" value="Tahoma, 12world" />
+            <param name="anchor" value="1" />
+            <param name="cond" value="true" />
+            <param name="text" value="PI" />
+            <param name="angle" value="0" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Line" id="249935432" x="-36" y="0">
+          <vertex x="0" y="0" />
+          <vertex x="15" y="0" />
+          <paramlist>
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Line" id="695914677" x="-26" y="-5">
+          <vertex x="0" y="0" />
+          <vertex x="5" y="5" />
+          <paramlist>
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Line" id="1622393482" x="-26" y="5">
+          <vertex x="0" y="0" />
+          <vertex x="5" y="-5" />
+          <paramlist>
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Text" id="1523965544" x="-31" y="-6">
+          <paramlist>
+            <param name="color" value="Black" />
+            <param name="font_size" value="0" />
+            <param name="full_font" value="Tahoma, 12world" />
+            <param name="anchor" value="1" />
+            <param name="cond" value="true" />
+            <param name="text" value="In" />
+            <param name="angle" value="0" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Line" id="136747863" x="36" y="0">
+          <vertex x="0" y="0" />
+          <vertex x="-15" y="0" />
+          <paramlist>
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Text" id="590745089" x="32" y="-5">
+          <paramlist>
+            <param name="color" value="Black" />
+            <param name="font_size" value="0" />
+            <param name="full_font" value="Tahoma, 12world" />
+            <param name="anchor" value="1" />
+            <param name="cond" value="true" />
+            <param name="text" value="Out" />
+            <param name="angle" value="0" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Line" id="297733930" x="0" y="-36">
+          <vertex x="0" y="0" />
+          <vertex x="0" y="15" />
+          <paramlist>
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Line" id="2124243169" x="5" y="-26">
+          <vertex x="0" y="0" />
+          <vertex x="-5" y="5" />
+          <paramlist>
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Line" id="1655468921" x="-5" y="-26">
+          <vertex x="0" y="0" />
+          <vertex x="5" y="5" />
+          <paramlist>
+            <param name="color" value="Black" />
+            <param name="dasharray" value="0" />
+            <param name="thickness" value="0" />
+            <param name="port" value="" />
+            <param name="cond" value="true" />
+          </paramlist>
+        </Gfx>
+        <Gfx classid="Graphics.Text" id="1305348888" x="-15" y="-27">
+          <paramlist>
+            <param name="color" value="Black" />
+            <param name="font_size" value="0" />
+            <param name="full_font" value="Tahoma, 12world" />
+            <param name="anchor" value="1" />
+            <param name="cond" value="true" />
+            <param name="text" value="Rst" />
+            <param name="angle" value="0" />
+          </paramlist>
+        </Gfx>
+      </graphics>
+    </Definition>
+  </definitions>
+  <List classid="Resource" />
+  <hierarchy>
+    <call link="341141067" name="UseCase1_PSU:DS" z="-1" view="false" instance="0">
+      <call link="849799192" name="UseCase1_PSU:Main" z="-1" view="true" instance="0">
+        <call link="569645966" name="NLR_DC_Library:TotemPole_PFC_SWT" z="50" view="false" instance="0">
+          <call link="1747276621" name="NLR_DC_Library:PI_AntiWindUp_1" z="320" view="false" instance="0" />
+          <call link="1690304933" name="NLR_DC_Library:PI_AntiWindUp" z="530" view="false" instance="0" />
+          <call link="669312570" name="NLR_DC_Library:Untitled" z="850" view="false" instance="0" />
+          <call link="1133451779" name="NLR_DC_Library:Untitled" z="860" view="false" instance="1" />
+          <call link="942696013" name="NLR_DC_Library:Untitled" z="900" view="false" instance="2" />
+          <call link="1996728592" name="NLR_DC_Library:Untitled" z="910" view="false" instance="3" />
+        </call>
+      </call>
+    </call>
+  </hierarchy>
+</project>

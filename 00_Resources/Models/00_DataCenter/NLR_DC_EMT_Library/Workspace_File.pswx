@@ -1,0 +1,18 @@
+<workspace name="Workspace_File" version="5.0.2" crc="62657021">
+  <projects>
+    <project type="library" name="NLR_DC_Library" filepath="..\..\..\..\..\..\OneDrive - NREL\Simulations\PSCAD Models\NREL_DC_Library.pslx" />
+    <project type="project" name="UseCase1_PSU" filepath=".\UseCase1_PSU.pscx" />
+    <project type="project" name="UseCase2_IT_Rack" filepath=".\UseCase2_IT_Rack.pscx" />
+    <project type="project" name="UseCase3_DataCenter" filepath=".\UseCase3_DataCenter.pscx" />
+  </projects>
+  <simulations>
+  </simulations>
+  <pmr />
+  <messagegrid expanded="">
+    <column name="Icon" />
+    <column name="Id" />
+    <column name="Component" />
+    <column name="Namespace" />
+    <column name="Description" />
+  </messagegrid>
+</workspace>

@@ -1,0 +1,54 @@
+<workspace name="CryptoMiner_PSCADmodel_Ws" version="5.0.2" crc="87499505">
+  <projects>
+    <project type="library" name="Crypto_Miner_Library" filepath=".\Crypto_Miner_Library.pslx" />
+    <project type="project" name="CryptoMiner_Ave_SW_models" filepath=".\CryptoMiner_Ave_SW_models.pscx" />
+    <project type="project" name="CryptoMiner_SW_Ave_Facility" filepath=".\CryptoMiner_SW_Ave_Facility.pscx" />
+  </projects>
+  <simulations>
+    <simulation name="Run2Sim" dependson="None" id="310338661" classid="SimulationSet">
+      <paramlist name="Default">
+        <param name="enabled" value="true" />
+        <param name="before_run" value="" />
+        <param name="before_block" value="true" />
+        <param name="after_run" value="" />
+        <param name="after_block" value="true" />
+      </paramlist>
+      <task namespace="CryptoMiner_Ave_SW_models" classid="SimulationTask" id="1331505740" order="0" pmr="false" volley="1" ammunition="1" rank_snap="false" clean="false">
+        <paramlist name="Options">
+          <param name="simulationset" value="" />
+          <param name="namespace" value="CryptoMiner_Ave_SW_models" />
+          <param name="name" value="" />
+          <param name="ammunition" value="1" />
+          <param name="volley" value="1" />
+          <param name="affinity_type" value="1" />
+          <param name="affinity" value="1" />
+          <param name="rank_snap" value="false" />
+          <param name="substitutions" value="" />
+          <param name="clean" value="false" />
+        </paramlist>
+      </task>
+      <task namespace="CryptoMiner_SW_Ave_Facility" classid="SimulationTask" id="1384221842" order="0" pmr="false" volley="1" ammunition="1" rank_snap="false" clean="false">
+        <paramlist name="Options">
+          <param name="simulationset" value="" />
+          <param name="namespace" value="CryptoMiner_SW_Ave_Facility" />
+          <param name="name" value="" />
+          <param name="ammunition" value="1" />
+          <param name="volley" value="1" />
+          <param name="affinity_type" value="1" />
+          <param name="affinity" value="1" />
+          <param name="rank_snap" value="false" />
+          <param name="substitutions" value="" />
+          <param name="clean" value="false" />
+        </paramlist>
+      </task>
+    </simulation>
+  </simulations>
+  <pmr />
+  <messagegrid expanded="">
+    <column name="Icon" />
+    <column name="Id" />
+    <column name="Component" />
+    <column name="Namespace" />
+    <column name="Description" />
+  </messagegrid>
+</workspace>

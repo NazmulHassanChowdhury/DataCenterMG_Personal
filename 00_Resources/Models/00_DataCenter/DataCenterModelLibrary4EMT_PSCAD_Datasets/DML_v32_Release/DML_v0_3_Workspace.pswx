@@ -1,0 +1,24 @@
+<workspace name="DML_v0_3_Workspace" version="5.0.2" crc="52140433">
+  <projects>
+    <project type="library" name="DML_Components" filepath=".\DML_Components.pslx" />
+    <project type="project" name="DML_DC_DC_Demo" filepath=".\DML_DC_DC_Demo.pscx" />
+    <project type="project" name="DML_DC1_Simple" filepath=".\DML_DC1_Simple.pscx" />
+    <project type="project" name="DML_DC2_Central_UPS" filepath=".\DML_DC2_Central_UPS.pscx" />
+    <project type="project" name="DML_DC3_Distributed" filepath=".\DML_DC3_Distributed.pscx" />
+    <project type="project" name="DML_DC4_Mixed" filepath=".\DML_DC4_Mixed.pscx" />
+    <project type="project" name="DML_Drive_Demo" filepath=".\DML_Drive_Demo.pscx" />
+    <project type="project" name="DML_Gen_Demo" filepath=".\DML_Gen_Demo.pscx" />
+    <project type="project" name="DML_Inverter_Demo" filepath=".\DML_Inverter_Demo.pscx" />
+    <project type="project" name="DML_PERC1_Demo" filepath=".\DML_PERC1_Demo.pscx" />
+    <project type="project" name="DML_PFC_Demo" filepath=".\DML_PFC_Demo.pscx" />
+  </projects>
+  <simulations />
+  <pmr />
+  <messagegrid expanded="">
+    <column name="Icon" />
+    <column name="Id" />
+    <column name="Component" />
+    <column name="Namespace" />
+    <column name="Description" />
+  </messagegrid>
+</workspace>

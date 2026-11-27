@@ -1,0 +1,18 @@
+<workspace name="Main_AIdatacenter_WorkSpace" version="5.0.2" crc="31562104">
+  <projects>
+    <project type="library" name="AIDataCenter_Model_Library" filepath=".\AIDataCenter_Model_Library.pslx" />
+    <project type="project" name="TestCase_VoltageSag_Average" filepath=".\TestCase_VoltageSag_Average.pscx" />
+    <project type="project" name="TestCase_VoltageSag_Switching" filepath=".\TestCase_VoltageSag_Switching.pscx" />
+    <project type="project" name="TestCase_ITLoadFluctuation_Ave" filepath=".\TestCase_ITLoadFluctuation_Average.pscx" />
+  </projects>
+  <simulations>
+  </simulations>
+  <pmr />
+  <messagegrid expanded="">
+    <column name="Icon" />
+    <column name="Id" />
+    <column name="Component" />
+    <column name="Namespace" />
+    <column name="Description" />
+  </messagegrid>
+</workspace>
