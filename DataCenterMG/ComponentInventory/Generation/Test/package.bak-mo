@@ -1,4 +1,0 @@
-within DataCenterMG.ComponentInventory.Generation;
-package Test "Examples of testing the individual component."
-  extends Modelica.Icons.ExamplesPackage;
-end Test;

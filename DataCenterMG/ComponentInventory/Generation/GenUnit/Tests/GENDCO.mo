@@ -55,13 +55,4 @@ During the solid fault (2.00&ndash;2.15 s) Te falls smoothly to 0.085 pu, with n
 Linearized: the same 0.99 Hz mode plus a DC-offset pole pair at <b>49.17 Hz, &sigma; = &minus;23.6 1/s</b> (time constant about 42 ms).
 At fault inception and clearing Te oscillates at 50 Hz: <b>&minus;1.12 to 1.90 pu</b> during the fault (GENROU: 0.085 to 0.400 pu).</p></html>"));
   end SMIB_GENDCO;
-
-  model SMIB_GENDCO_NoXext "Diagnostic: Xext = 0 shows why Xext is needed on a phasor network"
-    extends SMIB_Machine(redeclare
-        DataCenterMG.ComponentInventory.Generation.GenUnit.GENDCO gen(Xext=0));
-    annotation (Documentation(info="<html>
-<p>The test exists only to show what goes wrong withouti Xext (a 172.6 Hz mode).</p>
-<p><b>Expected:</b> the extra pole pair sits at <b>172.6 Hz, &sigma; = &minus;49.4 1/s</b>, about fn&middot;(X&quot;+X_net)/X&quot;, far above the 50 Hz network. That mode is not physical: the phasor network has no inductance dynamics, so the stator transient must carry the network reactance through Xext.</p>
-</html>"));
-  end SMIB_GENDCO_NoXext;
 end GENDCO;

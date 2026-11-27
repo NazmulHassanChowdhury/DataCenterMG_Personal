@@ -96,5 +96,5 @@ machine.SPEED  -> SPEED
 machine.ANGLE  -> ANGLE</pre>
 <p>Inside: <code>PowerToStageTorque</code> splits PMECH_TURB by F into N.m per turbine mass, <code>Shaft_Scalable_v3</code> models the turbine
 and (optionally) the exciter side, and <code>GeneratorShaftCoupling</code> ties both to the machine. The generator mass is the machine's own H.</p>
-<p>Verified by <code>Tests.Coupling.SMIB_MultiMassShaft</code>, which must match <code>Tests.Coupling.SMIB_MultiMass</code>.</p></html>"));
+<p>Verified by <code>Tests.Coupling.SMIB_MultiMassShaft</code> (compare with <code>Tests.Coupling.SMIB_LumpedMass</code>).</p></html>"));
 end MultiMassShaft;

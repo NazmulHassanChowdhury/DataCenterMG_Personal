@@ -22,7 +22,7 @@ model GenUnitTcoupling
     "Default GGOV1 parameters are OpenIPSL's; set them here"
     annotation (Placement(transformation(extent={{-80,50},{-60,70}})));
   MultiMassShaftMechInterface shaft(M_b=M_b, Hgen=machine.H, Dgen=machine.D)
-    "Give Hturb, Kturb, F (and Hexc, Kexc, splitRotor) here"
+    "Give Hturb, Kturb, F (and Hexc, Kexc; optionally redeclare the generator rotor) here"
     annotation (Placement(transformation(extent={{-30,44},{-10,64}})));
   Modelica.Blocks.Sources.Constant zero(k=0) if useExciter
     annotation (Placement(transformation(extent={{-86,-88},{-70,-72}})));
@@ -61,6 +61,6 @@ equation
                                     SPEED, ANGLE v  |
                                          GENDCOTorqueCoupling -> pwPin</pre>
 <p>Data entry is the same as for <code>GenUnit</code>: set <code>machine(...)</code> (including H and D, which are passed to the rotor),
-<code>exciter(...)</code>, <code>governor(...)</code> and <code>shaft(Hturb, Kturb, F, Hexc, Kexc)</code>. Optional: <code>shaft(splitRotor=true, Ksplit=...)</code>.</p>
-<p>Check: with a rigid rotor this unit must reproduce <code>GenUnit</code> with <code>GENDCO</code> (see <code>Examples.GenUnitTcoupling_Case1T_GENDCO_IEEET1</code>).</p></html>"));
+<code>exciter(...)</code>, <code>governor(...)</code> and <code>shaft(Hturb, Kturb, F, Hexc, Kexc)</code>. Optional flexible rotor body: <code>shaft(redeclare GeneratorRotorSplit generator(alpha=0.5, Ksplit=..., Dsplit=...))</code>.</p>
+<p>Check: with the default one-inertia <code>GeneratorRotor</code> this unit must reproduce <code>GenUnit</code> with <code>GENDCO</code> (see <code>Examples.GenUnitTcoupling_Case1T_GENDCO_IEEET1</code>).</p></html>"));
 end GenUnitTcoupling;

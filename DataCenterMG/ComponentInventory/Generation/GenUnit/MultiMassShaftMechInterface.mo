@@ -15,11 +15,6 @@ model MultiMassShaftMechInterface
   parameter Real DmutTurb[Nturb] = zeros(Nturb) "Mutual damping, pu" annotation (Dialog(group="Turbine side"));
   parameter OpenIPSL.Types.Time Hgen "Generator rotor inertia on M_b, s" annotation (Dialog(group="Generator rotor"));
   parameter Real Dgen = 0 "Generator speed damping, pu (OpenIPSL D)" annotation (Dialog(group="Generator rotor"));
-  parameter Boolean splitRotor = false "Generator rotor as two halves joined by a spring"
-    annotation (Evaluate=true, choices(checkBox=true), Dialog(group="Generator rotor"));
-  parameter Real alpha = 0.5 "Share of Hgen on the turbine side" annotation (Dialog(group="Generator rotor", enable=splitRotor));
-  parameter Real Ksplit = 200 "Rotor-body stiffness, pu torque per electrical rad" annotation (Dialog(group="Generator rotor", enable=splitRotor));
-  parameter Real Dsplit = 0 "Rotor-body damping, pu" annotation (Dialog(group="Generator rotor", enable=splitRotor));
   parameter Boolean useExciterMass = true "Model the exciter as a separate mass"
     annotation (Evaluate=true, choices(checkBox=true), Dialog(group="Exciter side"));
   parameter OpenIPSL.Types.Time Hexc = 0.0342165 "Exciter inertia on M_b, s"
@@ -57,9 +52,11 @@ model MultiMassShaftMechInterface
   SHAF25.Shaft_Scalable shaftTurbine(N=Nturb, M_b=M_b, pole_no=pole_no, H=Hturb, K=Kturb,
     Dself=DselfTurb, Dmut=DmutTurb, useTorqueInputs=true)
     annotation (Placement(transformation(extent={{-50,-10},{-30,10}})));
-  GeneratorShaftCouplingTorqueCoupling generator(M_b=M_b, pole_no=pole_no, H=Hgen, D=Dgen,
-    splitRotor=splitRotor, alpha=alpha, Ksplit=Ksplit, Dsplit=Dsplit)
-    annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
+  replaceable GeneratorRotor generator
+    constrainedby BaseClasses.PartialGeneratorRotor(M_b=M_b, pole_no=pole_no, H=Hgen, D=Dgen)
+    "Generator rotor: GeneratorRotor (one inertia, default) or GeneratorRotorSplit (two halves joined by a spring)"
+    annotation (choicesAllMatching=true, Dialog(group="Generator rotor"),
+      Placement(transformation(extent={{-20,-20},{20,20}})));
   SHAF25.Shaft_Scalable shaftExciter(N=1, M_b=M_b, pole_no=pole_no, H={Hexc}, K={Kexc},
     Dself={DselfExc}, Dmut={DmutExc}) if useExciterMass
     annotation (Placement(transformation(extent={{80,-10},{60,10}})));
@@ -120,7 +117,8 @@ equation
 <pre>governor.PMECH -> PMECH_TURB     SPEED -> machine.SPEED_IN, governor.SPEED
 machine.TELEC  -> TELEC          ANGLE -> machine.ANGLE_IN
 machine.ANGLE0 -> ANGLE0</pre>
-<p>Inside: <code>PowerToStageTorque</code> (stage split) &rarr; <code>SHAF25.Shaft_Scalable</code> (turbine) &rarr; <code>GeneratorShaftCouplingTorqueCoupling</code> (generator rotor with two ends and the swing equation) &rarr; <code>SHAF25.Shaft_Scalable</code> (exciter, N = 1).</p>
-<p>Compared with <code>MultiMassShaft</code> the generator inertia (Hgen) is here, not in the machine. With a rigid rotor the two are mathematically identical; with <code>splitRotor = true</code> the rotor body flexes between the turbine-side and exciter-side ends.</p>
+<p>Inside: <code>PowerToStageTorque</code> (stage split) &rarr; <code>SHAF25.Shaft_Scalable</code> (turbine) &rarr; <code>generator</code> (generator rotor with two ends and the swing equation) &rarr; <code>SHAF25.Shaft_Scalable</code> (exciter, N = 1).</p>
+<p>Compared with <code>MultiMassShaft</code> the generator inertia (Hgen) is here, not in the machine. With the default <code>GeneratorRotor</code> (one inertia) the two are mathematically identical.
+For a flexible rotor body use <code>redeclare GeneratorRotorSplit generator(alpha=0.5, Ksplit=..., Dsplit=...)</code>.</p>
 <p><code>PHI</code> gives the angle of every mass (including the generator) for mode-shape analysis: linearize with PHI as outputs, then mode shape = C&middot;V.</p></html>"));
 end MultiMassShaftMechInterface;

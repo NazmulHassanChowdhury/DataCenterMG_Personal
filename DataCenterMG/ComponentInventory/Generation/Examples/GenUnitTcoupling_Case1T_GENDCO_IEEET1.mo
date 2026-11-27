@@ -89,7 +89,7 @@ equation
   connect(unit.pwPin, busG.p) annotation (Line(points={{-89,0},{-60,0}}, color={0,0,255}));
   annotation (experiment(StopTime=3, Interval=0.0002, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
-<p>FBM case 1-T with <code>GenUnitTcoupling</code>: GENDCO without swing equation, the generator rotor as a mass with two shaft ends between the turbine and the exciter (rigid rotor).</p>
+<p>FBM case 1-T with <code>GenUnitTcoupling</code>: GENDCO without swing equation, the generator rotor as one mass with two shaft ends between the turbine and the exciter (<code>GenUnit.GeneratorRotor</code>).</p>
 <p><b>Expected:</b> identical to <code>GenUnit_Case1T_GENDCO_IEEET1</code> (PMECH coupling), because a rigid rotor has the same angle at both ends: modes 1.92, 15.86, 20.22, 25.59, 32.35, 47.46 Hz and the DC-offset mode 59.77 Hz;
 Te &minus;0.71 to 2.02 pu during the fault; peak LPB&ndash;GEN 2.01 pu, GEN&ndash;EXC 0.088 pu.</p>
 <p>Plot <code>unit.shaft.T_turb[1:4]</code>, <code>unit.shaft.T_exc</code>, <code>unit.machine.Te</code>; mode shapes from <code>unit.shaft.PHI</code>.</p></html>"));

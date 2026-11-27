@@ -1,6 +1,7 @@
 BaseClasses
 GeneratorShaftCoupling
-GeneratorShaftCouplingTorqueCoupling
+GeneratorRotor
+GeneratorRotorSplit
 PowerToStageTorque
 GENDCO
 GENDCOTorqueCoupling
