@@ -1,3 +1,7 @@
 AITrainingPulseTest
 PlaybackLoadTest
 SMIB_DataCenter
+SMIB_SeparateLoads
+SMIB_SupportOnly
+SMIB_ITOnly
+SMIB_CoolingOnly

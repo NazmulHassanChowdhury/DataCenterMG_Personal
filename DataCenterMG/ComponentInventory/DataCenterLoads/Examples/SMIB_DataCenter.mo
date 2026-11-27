@@ -53,5 +53,9 @@ the cooling load drops out after 20&nbsp;ms, restarts 2&nbsp;s later and ramps b
 </ul>
 <p>Plot <code>dataCenter.P</code>, <code>dataCenter.Q</code>, <code>dataCenter.v</code>,
 <code>dataCenter.coolingLoad.kConnected</code>.</p>
+<p><b>Expected:</b> v = 0.986 pu at the start, 0.44 pu during the fault, 0.99 pu straight after clearing at 4.15 s.
+Cooling: out at about 4.02 s, restarts at about 6.17 s (2 s later, v &ge; 0.9), fully back by about 8.2 s. The IT load keeps pulsing throughout.
+Dymola: no solver warnings, well under 1 s of CPU time.</p>
+<p>To find which load causes a problem, use <code>SMIB_SeparateLoads</code> (each load on its own branch with a breaker) and its single-load variants.</p>
 </html>"));
 end SMIB_DataCenter;
