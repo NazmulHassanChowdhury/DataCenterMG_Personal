@@ -1,0 +1,4 @@
+within DataCenterMG.ComponentInventory.BESS;
+package Test "Test the BESS."
+    extends Modelica.Icons.ExamplesPackage;
+end Test;

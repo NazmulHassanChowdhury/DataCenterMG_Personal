@@ -1,0 +1,4 @@
+within DataCenterMG.ComponentInventory;
+package BaseModels "Base models of the generation package."
+  extends Modelica.Icons.BasesPackage;
+end BaseModels;

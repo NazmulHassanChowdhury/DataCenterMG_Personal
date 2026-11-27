@@ -1,0 +1,5 @@
+within DataCenterMG.ComponentInventory.Generation;
+model IEEET1
+  "IEEE Type 1 Excitation System-Continuously acting regulator and exciter."
+  extends OpenIPSL.Electrical.Controls.PSSE.ES.IEEET1;
+end IEEET1;

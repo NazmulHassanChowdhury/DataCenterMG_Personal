@@ -1,0 +1,3 @@
+within DataCenterMG.ComponentInventory.Generation;
+package SHAFT25 "Turbine Generator Shaft model"
+end SHAFT25;
