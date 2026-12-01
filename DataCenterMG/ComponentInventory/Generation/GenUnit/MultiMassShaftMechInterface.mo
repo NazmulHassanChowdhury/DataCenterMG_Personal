@@ -61,7 +61,7 @@ model MultiMassShaftMechInterface
     Dself={DselfExc}, Dmut={DmutExc}) if useExciterMass
     annotation (Placement(transformation(extent={{80,-10},{60,10}})));
   Modelica.Mechanics.Rotational.Sensors.AngleSensor excAngle if useExciterMass
-    annotation (Placement(transformation(extent={{10,-10},{-10,10}},
+    annotation (Placement(transformation(extent={{10,10},{-10,-10}},
         rotation=0,
         origin={70,-46})));
   Modelica.Blocks.Math.Gain excAnglePu(k=pole_no/2) if useExciterMass
@@ -69,7 +69,7 @@ model MultiMassShaftMechInterface
         rotation=90,
         origin={50,-64})));
   Modelica.Blocks.Sources.Constant noExciter(k=0) if not useExciterMass
-    annotation (Placement(transformation(extent={{38,-30},{58,-10}})));
+    annotation (Placement(transformation(extent={{40,-30},{60,-10}})));
 equation
   PHI[1:Nturb] = shaftTurbine.inertia.phi*pole_no/2;
   PHI[Nturb + 1:Nturb + 2] = generator.PHI;
@@ -102,7 +102,7 @@ equation
     connect(excAnglePu.y, PHI[Nm]) annotation (Line(points={{50,-75},{50,-80},{
             110,-80}},                                                                             color={0,0,127}));
   else
-    connect(noExciter.y, T_exc) annotation (Line(points={{59,-20},{110,-20}},                   color={0,0,127}));
+    connect(noExciter.y, T_exc) annotation (Line(points={{61,-20},{110,-20}},                   color={0,0,127}));
   end if;
   annotation (Icon(graphics={Rectangle(extent={{-100,100},{100,-100}}, lineColor={0,0,0}, fillColor={235,235,235}, fillPattern=FillPattern.Solid),
         Rectangle(extent={{-84,15},{-68,-15}}, fillColor={160,160,160}, fillPattern=FillPattern.Solid),
@@ -120,5 +120,24 @@ machine.ANGLE0 -> ANGLE0</pre>
 <p>Inside: <code>PowerToStageTorque</code> (stage split) &rarr; <code>SHAF25.Shaft_Scalable</code> (turbine) &rarr; <code>generator</code> (generator rotor with two ends and the swing equation) &rarr; <code>SHAF25.Shaft_Scalable</code> (exciter, N = 1).</p>
 <p>Compared with <code>MultiMassShaft</code> the generator inertia (Hgen) is here, not in the machine. With the default <code>GeneratorRotor</code> (one inertia) the two are mathematically identical.
 For a flexible rotor body use <code>redeclare GeneratorRotorSplit generator(alpha=0.5, Ksplit=..., Dsplit=...)</code>.</p>
-<p><code>PHI</code> gives the angle of every mass (including the generator) for mode-shape analysis: linearize with PHI as outputs, then mode shape = C&middot;V.</p></html>"));
+<p><code>PHI</code> gives the angle of every mass (including the generator) for mode-shape analysis: linearize with PHI as outputs, then mode shape = C&middot;V.</p></html>"),
+    Diagram(graphics={
+        Text(
+          extent={{-50,-80},{30,-100}},
+          textColor={0,0,255},
+          textString="If exciter mass is used then the torque of the 
+exciter will be nonzero. Otherwise it's zero."),
+        Rectangle(
+          extent={{36,10},{86,-36}},
+          lineColor={0,0,255},
+          pattern=LinePattern.Dash),
+        Line(
+          points={{36,-36},{22,-80}},
+          color={0,0,255},
+          pattern=LinePattern.Dash,
+          arrow={Arrow.None,Arrow.Filled}),
+        Rectangle(
+          extent={{-60,-80},{40,-100}},
+          lineColor={0,0,255},
+          pattern=LinePattern.Dash)}));
 end MultiMassShaftMechInterface;

@@ -43,55 +43,61 @@ model SMIB_SeparateLoads
   OpenIPSL.Electrical.Events.Breaker brIT(t_o=t_openIT) if useIT
     annotation (Placement(transformation(extent={{40,50},{60,70}})));
   OpenIPSL.Electrical.Branches.PwLine cableIT(R=R_cable, X=X_cable, G=0, B=0) if useIT
-    annotation (Placement(transformation(extent={{0,56},{12,64}})));
+    annotation (Placement(transformation(extent={{4,56},{16,64}})));
   OpenIPSL.Electrical.Buses.Bus busIT if useIT annotation (Placement(transformation(extent={{14,50},{34,70}})));
   Loads.AITrainingLoad itLoad(
     P_0=P_IT, Q_0=Q_site*P_IT/P_site, v_0=0.9857536, angle_0=-0.08114376,
     a=Complex(0, 0), b=Complex(0, 0),
     f_slow=1, n_fast=10, D_slow=0.7, D_fast=0.5, P_compute=1.0, P_rest=0.6,
     T_step=0.005, t_start=1) if useIT
-    annotation (Placement(transformation(extent={{70,50},{90,70}})));
+    annotation (Placement(transformation(extent={{70,30},{90,50}})));
 
   // Cooling branch
   OpenIPSL.Electrical.Events.Breaker brCooling(t_o=t_openCooling) if useCooling
     annotation (Placement(transformation(extent={{40,-10},{60,10}})));
   OpenIPSL.Electrical.Branches.PwLine cableCooling(R=R_cable, X=X_cable, G=0, B=0) if useCooling
-    annotation (Placement(transformation(extent={{0,-4},{12,4}})));
+    annotation (Placement(transformation(extent={{4,-4},{16,4}})));
   OpenIPSL.Electrical.Buses.Bus busCooling if useCooling annotation (Placement(transformation(extent={{14,-10},{34,10}})));
   Loads.CoolingLoad coolingLoad(
     P_0=P_cool, Q_0=Q_site*P_cool/P_site, v_0=0.9857536, angle_0=-0.08114376,
     V_trip=0.7, T_hold=0.02, T_restart=2, V_reset=0.9, R_ramp=0.5) if useCooling
-    annotation (Placement(transformation(extent={{70,-10},{90,10}})));
+    annotation (Placement(transformation(extent={{70,-30},{90,-10}})));
 
   // Site-support branch
   OpenIPSL.Electrical.Events.Breaker brSupport(t_o=t_openSupport) if useSupport
     annotation (Placement(transformation(extent={{40,-70},{60,-50}})));
   OpenIPSL.Electrical.Branches.PwLine cableSupport(R=R_cable, X=X_cable, G=0, B=0) if useSupport
-    annotation (Placement(transformation(extent={{0,-64},{12,-56}})));
+    annotation (Placement(transformation(extent={{4,-64},{16,-56}})));
   OpenIPSL.Electrical.Buses.Bus busSupport if useSupport annotation (Placement(transformation(extent={{14,-70},{34,-50}})));
   Loads.SiteSupportLoad supportLoad(
     P_0=P_sup, Q_0=Q_site*P_sup/P_site, v_0=0.9857536, angle_0=-0.08114376) if useSupport
-    annotation (Placement(transformation(extent={{70,-70},{90,-50}})));
+    annotation (Placement(transformation(extent={{70,-90},{90,-70}})));
 equation
   connect(infiniteBus.p, GRID.p) annotation (Line(points={{-80,0},{-66,0}}, color={0,0,255}));
   connect(GRID.p, line.p) annotation (Line(points={{-66,0},{-49.4,0}}, color={0,0,255}));
   connect(line.n, DC.p) annotation (Line(points={{-38.6,0},{-22,0}}, color={0,0,255}));
-  connect(fault.p, DC.p) annotation (Line(points={{-27,-40},{-22,-40},{-22,0}}, color={0,0,255}));
+  connect(fault.p, DC.p) annotation (Line(points={{-31.6667,-40},{-22,-40},{-22,
+          0}},                                                                  color={0,0,255}));
 
-  connect(DC.p, cableIT.p) annotation (Line(points={{-22,0},{-6,0},{-6,60},{0.6,60}}, color={0,0,255}));
-  connect(cableIT.n, busIT.p) annotation (Line(points={{11.4,60},{24,60}}, color={0,0,255}));
+  connect(DC.p, cableIT.p) annotation (Line(points={{-22,0},{0,0},{0,60},{4.6,
+          60}},                                                                       color={0,0,255}));
+  connect(cableIT.n, busIT.p) annotation (Line(points={{15.4,60},{24,60}}, color={0,0,255}));
   connect(busIT.p, brIT.s) annotation (Line(points={{24,60},{40,60}}, color={0,0,255}));
-  connect(brIT.r, itLoad.p) annotation (Line(points={{60,60},{80,60},{80,70}}, color={0,0,255}));
+  connect(brIT.r, itLoad.p) annotation (Line(points={{60,60},{80,60},{80,50}}, color={0,0,255}));
 
-  connect(DC.p, cableCooling.p) annotation (Line(points={{-22,0},{-6,0},{-6,0},{0.6,0}}, color={0,0,255}));
-  connect(cableCooling.n, busCooling.p) annotation (Line(points={{11.4,0},{24,0}}, color={0,0,255}));
+  connect(DC.p, cableCooling.p) annotation (Line(points={{-22,0},{4.6,0}},               color={0,0,255}));
+  connect(cableCooling.n, busCooling.p) annotation (Line(points={{15.4,0},{24,0}}, color={0,0,255}));
   connect(busCooling.p, brCooling.s) annotation (Line(points={{24,0},{40,0}}, color={0,0,255}));
-  connect(brCooling.r, coolingLoad.p) annotation (Line(points={{60,0},{80,0},{80,10}}, color={0,0,255}));
+  connect(brCooling.r, coolingLoad.p) annotation (Line(points={{60,0},{80,0},{
+          80,-10}},                                                                    color={0,0,255}));
 
-  connect(DC.p, cableSupport.p) annotation (Line(points={{-22,0},{-6,0},{-6,-60},{0.6,-60}}, color={0,0,255}));
-  connect(cableSupport.n, busSupport.p) annotation (Line(points={{11.4,-60},{24,-60}}, color={0,0,255}));
+  connect(DC.p, cableSupport.p) annotation (Line(points={{-22,0},{0,0},{0,-60},
+          {4.6,-60}},                                                                        color={0,0,255}));
+  connect(cableSupport.n, busSupport.p) annotation (Line(points={{15.4,-60},{24,
+          -60}},                                                                       color={0,0,255}));
   connect(busSupport.p, brSupport.s) annotation (Line(points={{24,-60},{40,-60}}, color={0,0,255}));
-  connect(brSupport.r, supportLoad.p) annotation (Line(points={{60,-60},{80,-60},{80,-50}}, color={0,0,255}));
+  connect(brSupport.r, supportLoad.p) annotation (Line(points={{60,-60},{80,-60},
+          {80,-70}},                                                                        color={0,0,255}));
   annotation (experiment(StopTime=12, Interval=0.001, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Divide-and-conquer bench suggested in the 2026-11-20 meeting. It is the same site and the same fault as

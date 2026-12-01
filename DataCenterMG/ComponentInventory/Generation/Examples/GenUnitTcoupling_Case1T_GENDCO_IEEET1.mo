@@ -86,7 +86,7 @@ model GenUnitTcoupling_Case1T_GENDCO_IEEET1
       Kexc=d.Kexc))
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
 equation
-  connect(unit.pwPin, busG.p) annotation (Line(points={{-89,0},{-60,0}}, color={0,0,255}));
+  connect(unit.pwPin, busG.p) annotation (Line(points={{-89,0},{-80,0}}, color={0,0,255}));
   annotation (experiment(StopTime=3, Interval=0.0002, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>FBM case 1-T with <code>GenUnitTcoupling</code>: GENDCO without swing equation, the generator rotor as one mass with two shaft ends between the turbine and the exciter (<code>GenUnit.GeneratorRotor</code>).</p>

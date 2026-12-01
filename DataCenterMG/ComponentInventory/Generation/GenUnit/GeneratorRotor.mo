@@ -6,7 +6,7 @@ model GeneratorRotor
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Modelica.Mechanics.Rotational.Sources.Torque electrical(useSupport=false)
     "Electrical (air-gap) torque Te: the stator field pulls against the rotation"
-    annotation (Placement(transformation(extent={{-60,-50},{-40,-30}})));
+    annotation (Placement(transformation(extent={{-80,-50},{-60,-30}})));
   Modelica.Mechanics.Rotational.Sources.Torque damping(useSupport=false)
     "Speed damping D, opposes the speed deviation"
     annotation (Placement(transformation(extent={{20,-50},{40,-30}})));
@@ -26,8 +26,10 @@ equation
   T_gen = 0;
   connect(flange_a, rotor.flange_a) annotation (Line(points={{-100,0},{-10,0}}));
   connect(rotor.flange_b, flange_b) annotation (Line(points={{10,0},{100,0}}));
-  connect(electrical.flange, rotor.flange_a) annotation (Line(points={{-40,-40},{-20,-40},{-20,0},{-10,0}}));
-  connect(damping.flange, rotor.flange_b) annotation (Line(points={{40,-40},{50,-40},{50,0},{10,0}}));
+  connect(electrical.flange, rotor.flange_a) annotation (Line(points={{-60,-40},
+          {-40,-40},{-40,0},{-10,0}}));
+  connect(damping.flange, rotor.flange_b) annotation (Line(points={{40,-40},{60,
+          -40},{60,0},{10,0}}));
   annotation (Icon(graphics={Rectangle(extent={{-50,50},{50,-50}}, lineColor={0,0,0}, fillColor={0,90,180}, fillPattern=FillPattern.Solid),
         Text(extent={{-90,-60},{90,-90}}, textString="2H = %H")}),
     Documentation(info="<html>
@@ -42,5 +44,13 @@ equation
 <p>Outputs: SPEED = w/wm (pu deviation) and ANGLE (electrical rad) go to <code>GENDCOTorqueCoupling</code>. See <code>BaseClasses.PartialGeneratorRotor</code> for the reference frame.</p>
 <p>This is the reference model for <code>GeneratorRotorSplit</code>: with a very large Ksplit the split rotor must give the same answer (<code>Tests.GeneratorRotor.SingleVsSplit</code>). Stand-alone check: <code>Tests.GeneratorRotor.TorqueStep</code>.</p></html>"),
     Diagram(graphics={Text(extent={{-90,90},{90,60}}, textColor={0,0,0},
-          textString="J dw/dt = tau(flange_a) + tau(flange_b) - (Te + Tdamp)*Tb")}));
+          textString="J dw/dt = tau(flange_a) + tau(flange_b) - (Te + Tdamp)*Tb"),
+        Line(
+          points={{-84,-40},{-90,-40},{-90,-80},{-40,-80},{-40,-100}},
+          color={0,0,255},
+          pattern=LinePattern.Dash),
+        Line(
+          points={{16,-40},{10,-40},{10,-80},{40,-80},{40,-100}},
+          color={0,0,255},
+          pattern=LinePattern.Dash)}));
 end GeneratorRotor;

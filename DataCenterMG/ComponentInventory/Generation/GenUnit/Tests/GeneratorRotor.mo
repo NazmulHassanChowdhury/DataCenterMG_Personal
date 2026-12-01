@@ -98,45 +98,55 @@ package GeneratorRotor
     inner OpenIPSL.Electrical.SystemBase SysData(S_b=100e6, fn=60)
       annotation (Placement(transformation(extent={{-100,80},{-60,100}})));
     Modelica.Blocks.Sources.Step turbinePu(height=dT, offset=Te, startTime=1)
-      annotation (Placement(transformation(extent={{-100,-10},{-80,10}})));
+      annotation (Placement(transformation(extent={{-90,40},{-70,60}})));
     Modelica.Blocks.Math.Gain toNm(k=single.Tb)
-      annotation (Placement(transformation(extent={{-70,-10},{-50,10}})));
+      annotation (Placement(transformation(extent={{-60,40},{-40,60}})));
     Modelica.Blocks.Sources.Constant electricalPu(k=Te)
-      annotation (Placement(transformation(extent={{-100,-70},{-80,-50}})));
+      annotation (Placement(transformation(extent={{-88,-70},{-68,-50}})));
     Modelica.Blocks.Sources.Constant angle0(k=0)
       annotation (Placement(transformation(extent={{100,-70},{80,-50}})));
 
     Modelica.Mechanics.Rotational.Sources.Torque turbine1(useSupport=false)
-      annotation (Placement(transformation(extent={{-30,30},{-10,50}})));
+      annotation (Placement(transformation(extent={{-20,40},{0,60}})));
     DataCenterMG.ComponentInventory.Generation.GenUnit.GeneratorRotor single(M_b=d.M_b, H=d.Hgen, D=0)
       "One inertia"
-      annotation (Placement(transformation(extent={{0,30},{20,50}})));
+      annotation (Placement(transformation(extent={{10,40},{30,60}})));
     DataCenterMG.ComponentInventory.Generation.SHAF25.Shaft_Scalable exciter1(N=1, M_b=d.M_b, H={d.Hexc}, K={d.Kexc})
-      annotation (Placement(transformation(extent={{50,30},{30,50}})));
+      annotation (Placement(transformation(extent={{60,40},{40,60}})));
 
     Modelica.Mechanics.Rotational.Sources.Torque turbine2(useSupport=false)
-      annotation (Placement(transformation(extent={{-30,-30},{-10,-10}})));
+      annotation (Placement(transformation(extent={{-20,-30},{0,-10}})));
     DataCenterMG.ComponentInventory.Generation.GenUnit.GeneratorRotorSplit split(M_b=d.M_b, H=d.Hgen, D=0,
       alpha=0.5, Ksplit=Ksplit, Dsplit=0) "Two halves, very stiff body"
-      annotation (Placement(transformation(extent={{0,-30},{20,-10}})));
+      annotation (Placement(transformation(extent={{10,-30},{30,-10}})));
     DataCenterMG.ComponentInventory.Generation.SHAF25.Shaft_Scalable exciter2(N=1, M_b=d.M_b, H={d.Hexc}, K={d.Kexc})
-      annotation (Placement(transformation(extent={{50,-30},{30,-10}})));
+      annotation (Placement(transformation(extent={{60,-30},{40,-10}})));
     Real dSPEED "split.SPEED - single.SPEED, pu";
     Real dANGLE "split.ANGLE - single.ANGLE, rad";
   equation
     dSPEED = split.SPEED - single.SPEED;
     dANGLE = split.ANGLE - single.ANGLE;
-    connect(turbinePu.y, toNm.u) annotation (Line(points={{-79,0},{-72,0}}, color={0,0,127}));
-    connect(toNm.y, turbine1.tau) annotation (Line(points={{-49,0},{-40,0},{-40,40},{-32,40}}, color={0,0,127}));
-    connect(toNm.y, turbine2.tau) annotation (Line(points={{-49,0},{-40,0},{-40,-20},{-32,-20}}, color={0,0,127}));
-    connect(turbine1.flange, single.flange_a) annotation (Line(points={{-10,40},{0,40}}));
-    connect(single.flange_b, exciter1.flange_b) annotation (Line(points={{20,40},{30,40}}));
-    connect(turbine2.flange, split.flange_a) annotation (Line(points={{-10,-20},{0,-20}}));
-    connect(split.flange_b, exciter2.flange_b) annotation (Line(points={{20,-20},{30,-20}}));
-    connect(electricalPu.y, single.TELEC) annotation (Line(points={{-79,-60},{-60,-60},{-60,20},{6,20},{6,28}}, color={0,0,127}));
-    connect(electricalPu.y, split.TELEC) annotation (Line(points={{-79,-60},{6,-60},{6,-32}}, color={0,0,127}));
-    connect(angle0.y, single.ANGLE0) annotation (Line(points={{79,-60},{60,-60},{60,20},{14,20},{14,28}}, color={0,0,127}));
-    connect(angle0.y, split.ANGLE0) annotation (Line(points={{79,-60},{14,-60},{14,-32}}, color={0,0,127}));
+    connect(turbinePu.y, toNm.u) annotation (Line(points={{-69,50},{-62,50}},
+                                                                            color={0,0,127}));
+    connect(toNm.y, turbine1.tau) annotation (Line(points={{-39,50},{-22,50}},                 color={0,0,127}));
+    connect(toNm.y, turbine2.tau) annotation (Line(points={{-39,50},{-30,50},{
+            -30,-20},{-22,-20}},                                                                 color={0,0,127}));
+    connect(turbine1.flange, single.flange_a) annotation (Line(points={{0,50},{
+            10,50}}));
+    connect(single.flange_b, exciter1.flange_b) annotation (Line(points={{30,50},
+            {40,50}}));
+    connect(turbine2.flange, split.flange_a) annotation (Line(points={{0,-20},{
+            10,-20}}));
+    connect(split.flange_b, exciter2.flange_b) annotation (Line(points={{30,-20},
+            {40,-20}}));
+    connect(electricalPu.y, single.TELEC) annotation (Line(points={{-67,-60},{
+            -60,-60},{-60,20},{16,20},{16,38}},                                                                 color={0,0,127}));
+    connect(electricalPu.y, split.TELEC) annotation (Line(points={{-67,-60},{16,
+            -60},{16,-32}},                                                                   color={0,0,127}));
+    connect(angle0.y, single.ANGLE0) annotation (Line(points={{79,-60},{70,-60},
+            {70,20},{24,20},{24,38}},                                                                     color={0,0,127}));
+    connect(angle0.y, split.ANGLE0) annotation (Line(points={{79,-60},{24,-60},
+            {24,-32}},                                                                    color={0,0,127}));
     annotation (experiment(StopTime=3, Interval=0.0002, Tolerance=1e-08), Documentation(info="<html>
 <p>The check proposed in the 2026-11-20 meeting: the split rotor is only trustworthy if it reduces to the one-inertia rotor when the rotor body is made very stiff.</p>
 <p>Both rotors use the FBM generator (Hgen) and exciter (Hexc, Kexc) data and get the same turbine torque step (0.9 &rarr; 1.0 pu at 1 s) against Te = 0.9 pu.</p>

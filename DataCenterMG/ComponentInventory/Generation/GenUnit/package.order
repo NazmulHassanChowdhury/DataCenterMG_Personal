@@ -1,12 +1,12 @@
 BaseClasses
+PowerToStageTorque
 GeneratorShaftCoupling
+GENDCO
+MultiMassShaft
+GenUnit
 GeneratorRotor
 GeneratorRotorSplit
-PowerToStageTorque
-GENDCO
 GENDCOTorqueCoupling
-MultiMassShaft
 MultiMassShaftMechInterface
-GenUnit
 GenUnitTcoupling
 Tests

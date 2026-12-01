@@ -1,6 +1,6 @@
 within DataCenterMG.ComponentInventory.Generation.GenUnit;
 model GeneratorShaftCoupling
-  "Ties a rotational flange to an OpenIPSL machine: flange angle follows the rotor angle, flange torque becomes PMECH"
+  "Joins the shaft to a machine by power: flange angle follows the rotor angle, flange torque becomes PMECH"
   import SI = Modelica.Units.SI;
   outer OpenIPSL.Electrical.SystemBase SysData;
   parameter OpenIPSL.Types.ApparentPower M_b "Machine base power, same as the generator's M_b";

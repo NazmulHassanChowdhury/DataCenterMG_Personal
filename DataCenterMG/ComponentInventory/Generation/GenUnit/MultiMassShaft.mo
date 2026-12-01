@@ -57,30 +57,29 @@ model MultiMassShaft
     K={Kexc},
     Dself={DselfExc},
     Dmut={DmutExc}) if useExciterMass
-    annotation (Placement(transformation(extent={{50,36},{30,56}})));
+    annotation (Placement(transformation(extent={{70,36},{50,56}})));
   GeneratorShaftCoupling coupling(M_b=M_b, pole_no=pole_no)
     annotation (Placement(transformation(extent={{-20,-28},{20,12}})));
   Modelica.Blocks.Sources.Constant noExciter(k=0) if not useExciterMass
-    annotation (Placement(transformation(extent={{0,-60},{20,-40}})));
+    annotation (Placement(transformation(extent={{30,-70},{50,-50}})));
 equation
   connect(PMECH_TURB, stage.PMECH) annotation (Line(points={{-120,60},{-84,60}}, color={0,0,127}));
   connect(stage.tau, shaftTurbine.tau) annotation (Line(points={{-38,60},{-20,
           60},{-20,54}},                                                                     color={0,0,127}));
   connect(shaftTurbine.flange_b, coupling.flange) annotation (Line(points={{-10,46},
           {0,46},{0,12}}));
-  connect(shaftExciter.flange_b, coupling.flange) annotation (Line(points={{30,46},
+  connect(shaftExciter.flange_b, coupling.flange) annotation (Line(points={{50,46},
           {0,46},{0,12}}));
   connect(SPEED, coupling.SPEED) annotation (Line(points={{-120,0},{-24,0}},                     color={0,0,127}));
   connect(ANGLE, coupling.ANGLE) annotation (Line(points={{-120,-60},{-34,-60},
           {-34,-16},{-24,-16}},                                                                      color={0,0,127}));
-  connect(coupling.PMECH, PMECH_GEN) annotation (Line(points={{22,-8},{60,-8},{
-          60,60},{110,60}},                                                                        color={0,0,127}));
+  connect(coupling.PMECH, PMECH_GEN) annotation (Line(points={{22,-8},{80,-8},{
+          80,60},{110,60}},                                                                        color={0,0,127}));
   connect(shaftTurbine.T_pu, T_turb) annotation (Line(points={{-20,39},{-20,28},
-          {80,28},{80,0},{110,0}},                                                                       color={0,0,127}));
-  connect(shaftExciter.T_pu[1], T_exc) annotation (Line(points={{40,39},{40,-60},
+          {90,28},{90,0},{110,0}},                                                                       color={0,0,127}));
+  connect(shaftExciter.T_pu[1], T_exc) annotation (Line(points={{60,39},{60,-60},
           {110,-60}},                                                                        color={0,0,127}));
-  connect(noExciter.y, T_exc) annotation (Line(points={{21,-50},{40,-50},{40,
-          -60},{110,-60}},                                                                    color={0,0,127}));
+  connect(noExciter.y, T_exc) annotation (Line(points={{51,-60},{110,-60}},                   color={0,0,127}));
   annotation (Icon(graphics={Rectangle(extent={{-100,100},{100,-100}}, lineColor={0,0,0}, fillColor={235,235,235}, fillPattern=FillPattern.Solid),
         Rectangle(extent={{-80,15},{-60,-15}}, fillColor={160,160,160}, fillPattern=FillPattern.Solid),
         Rectangle(extent={{-40,15},{-20,-15}}, fillColor={160,160,160}, fillPattern=FillPattern.Solid),
@@ -91,10 +90,21 @@ equation
         Text(extent={{-150,150},{150,110}}, textString="%name", textColor={0,0,255})}),
     Documentation(info="<html>
 <p>One block for the whole rotor train. Wire it like this:</p>
-<pre>governor.PMECH -> PMECH_TURB      PMECH_GEN -> machine.PMECH
-machine.SPEED  -> SPEED
-machine.ANGLE  -> ANGLE</pre>
-<p>Inside: <code>PowerToStageTorque</code> splits PMECH_TURB by F into N.m per turbine mass, <code>Shaft_Scalable_v3</code> models the turbine
-and (optionally) the exciter side, and <code>GeneratorShaftCoupling</code> ties both to the machine. The generator mass is the machine's own H.</p>
-<p>Verified by <code>Tests.Coupling.SMIB_MultiMassShaft</code> (compare with <code>Tests.Coupling.SMIB_LumpedMass</code>).</p></html>"));
+<pre>governor.PMECH -&gt; PMECH_TURB      PMECH_GEN -&gt; machine.PMECH
+machine.SPEED  -&gt; SPEED
+machine.ANGLE  -&gt; ANGLE</pre>
+<p>Inside: <code>PowerToStageTorque</code> splits PMECH_TURB by F into N.m per turbine mass, <code>Shaft_Scalable</code> models the turbine and (optionally) the exciter side, and <code>GeneratorShaftCoupling</code> ties both to the machine. The generator mass is the machine&apos;s own H.</p>
+<p>Verified by <code>Tests.Coupling.SMIB_MultiMassShaft</code> (compare with <code>Tests.Coupling.SMIB_LumpedMass</code>).</p>
+</html>"),
+    Diagram(graphics={Rectangle(
+          extent={{28,90},{74,-80}},
+          lineColor={0,0,255},
+          pattern=LinePattern.Dash), Text(
+          extent={{28,90},{74,60}},
+          textColor={0,0,255},
+          textString="If exciter mass is 
+used then the 
+torque of the exciter 
+will be nonzero. 
+Otherwise it's zero.")}));
 end MultiMassShaft;

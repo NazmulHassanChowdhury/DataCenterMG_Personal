@@ -86,7 +86,7 @@ model GenUnit_Case1T_GENDCO_IEEET1
       Kexc=d.Kexc))
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
 equation
-  connect(unit.pwPin, busG.p) annotation (Line(points={{-89,0},{-60,0}}, color={0,0,255}));
+  connect(unit.pwPin, busG.p) annotation (Line(points={{-89,0},{-80,0}}, color={0,0,255}));
   annotation (Documentation(info="<html>
 <p><b>Expected:</b> identical to <code>Case1T_GENDCO_IEEET1_Frozen</code>: modes 1.92, 15.86, 20.22, 25.59, 32.35, 47.46 Hz and the DC-offset mode 59.77 Hz;
 Te &minus;0.71 to 2.02 pu during the fault; peak LPB&ndash;GEN 2.01 pu, GEN&ndash;EXC 0.088 pu; EFD 2.321 &rarr; 2.96 pu.</p></html>"));

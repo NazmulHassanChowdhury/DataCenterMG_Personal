@@ -65,5 +65,8 @@ resistor, move the load to constant admittance (<code>a=Complex(0,0)</code>,
 appropriate when the bus voltage is relatively constant (e.g. behind a double-conversion
 UPS); it is a poor representation of the response to large voltage deviations, so use
 UPS-level models for ride-through studies.</p>
-</html>"));
+</html>"), Diagram(graphics={Line(
+          points={{-100,0},{-60,0}},
+          color={0,0,255},
+          pattern=LinePattern.Dash)}));
 end AITrainingLoad;

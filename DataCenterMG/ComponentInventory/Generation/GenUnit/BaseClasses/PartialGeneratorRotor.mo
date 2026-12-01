@@ -36,7 +36,6 @@ equation
   Tdamp = D*SPEED/(1 + SPEED);
   annotation (Icon(graphics={Rectangle(extent={{-100,100},{100,-100}}, lineColor={0,0,0}, fillColor={255,255,255}, fillPattern=FillPattern.Solid),
         Line(points={{-100,0},{-50,0}}), Line(points={{50,0},{100,0}}),
-        Text(extent={{-100,-60},{-20,-90}}, textString="Te"),
         Text(extent={{-150,150},{150,120}}, textString="%name", textColor={0,0,255})}),
     Documentation(info="<html>
 <p>Common interface of <code>GeneratorRotor</code> (one inertia) and <code>GeneratorRotorSplit</code> (two halves joined by a spring), so <code>MultiMassShaftMechInterface</code> can use either one.</p>

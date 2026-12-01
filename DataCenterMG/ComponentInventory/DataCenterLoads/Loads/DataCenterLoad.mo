@@ -119,10 +119,10 @@ equation
   P = (itLoad.P + coolingLoad.P + supportLoad.P)*S_b;
   Q = (itLoad.Q + coolingLoad.Q + supportLoad.Q)*S_b;
   v = itLoad.v;
+  connect(uIT, itLoad.uProfile);
   connect(itLoad.p, p) annotation (Line(points={{-50,0},{-50,40},{0,40},{0,100}}, color={0,0,255}));
   connect(coolingLoad.p, p) annotation (Line(points={{0,0},{0,100}}, color={0,0,255}));
   connect(supportLoad.p, p) annotation (Line(points={{50,0},{50,40},{0,40},{0,100}}, color={0,0,255}));
-  connect(uIT, itLoad.uProfile) annotation (Line(points={{-120,0},{-90,0},{-90,-20},{-74,-20}}, color={0,0,127}));
   annotation (
     Icon(coordinateSystem(extent={{-100,-100},{100,100}}), graphics={
         Rectangle(extent={{-100,100},{100,-100}}, lineColor={28,108,200}, fillColor={255,255,255},
@@ -165,5 +165,10 @@ waveform by waveform.</p>
 <p><b>References.</b> PNNL-38817 / LDDL v3.2 (PNNL Data Center Model Library);
 NLR/PR-5D00-101251 (generic phasor model for data centers); ERCOT/TAMU PSCAD AI data
 center model manual; X. Zhao and J. Zhao, arXiv:2604.06624.</p>
-</html>"));
+</html>"),
+    Diagram(graphics={Line(
+          points={{-100,0},{-80,0},{-80,-20},{-60,-20}},
+          color={0,0,255},
+          pattern=LinePattern.Dash,
+          arrow={Arrow.None,Arrow.Filled})}));
 end DataCenterLoad;

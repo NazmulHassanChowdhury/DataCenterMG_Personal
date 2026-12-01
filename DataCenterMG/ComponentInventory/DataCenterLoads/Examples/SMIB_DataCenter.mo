@@ -32,13 +32,13 @@ model SMIB_DataCenter
     V_reset=0.9,
     R_ramp=0.5) annotation (Placement(transformation(extent={{0,-50},{20,-30}})));
   OpenIPSL.Electrical.Events.PwFault fault(R=0, X=0.08, t1=4, t2=4.15)
-    annotation (Placement(transformation(extent={{30,-30},{50,-10}})));
+    annotation (Placement(transformation(extent={{40,-10},{60,10}})));
 equation
   connect(infiniteBus.p, GRID.p) annotation (Line(points={{-70,0},{-50,0}}, color={0,0,255}));
   connect(GRID.p, line.p) annotation (Line(points={{-50,0},{-25.4,0}}, color={0,0,255}));
   connect(line.n, DC.p) annotation (Line(points={{-14.6,0},{10,0}}, color={0,0,255}));
   connect(dataCenter.p, DC.p) annotation (Line(points={{10,-30},{10,0}}, color={0,0,255}));
-  connect(fault.p, DC.p) annotation (Line(points={{33,-20},{26,-20},{26,0},{10,0}}, color={0,0,255}));
+  connect(fault.p, DC.p) annotation (Line(points={{38.3333,0},{10,0}},              color={0,0,255}));
   annotation (experiment(StopTime=12, Interval=0.001),
     Documentation(info="<html>
 <p>An 80&nbsp;MW (at compute loading), PUE&nbsp;1.3 AI data center fed from an
