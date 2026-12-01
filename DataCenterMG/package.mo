@@ -176,7 +176,7 @@ package DataCenterMG
           lineColor={0,0,0},
           lineThickness=1,
           fillColor={0,0,0},
-          fillPattern=FillPattern.Solid)}), uses(OpenIPSL(version="3.1.0"),
+          fillPattern=FillPattern.Solid)}), uses(OpenIPSL(version="3.2.0-dev"),
         Modelica(version="4.1.0"),
       Complex(version="4.1.0")));
 end DataCenterMG;

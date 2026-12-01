@@ -1,5 +1,7 @@
-// Load OpenIPSL
-openModel("C:\Users\chowdm5\Nazmul\03_Research\Resources\OpenIPSL-3.1.0\OpenIPSL\package.mo")
+// Load OpenIPSL master (3.2.0-dev): needed for REGFM_A1 (DataCenterMG.ComponentInventory.BESS)
+openModel("C:\Users\chowdm5\Documents\GitHub\DataCenterMG_Personal\00_Resources\Models\05_REGFM_A1\OpenIPSL-master\OpenIPSL\package.mo")
+// Previous release, without REGFM_A1:
+// openModel("C:\Users\chowdm5\Nazmul\03_Research\Resources\OpenIPSL-3.1.0\OpenIPSL\package.mo")
 //Load Project
 openModel("C:\Users\chowdm5\Documents\GitHub\DataCenterMG_Personal\DataCenterMG\package.mo")
 // Change the working directory

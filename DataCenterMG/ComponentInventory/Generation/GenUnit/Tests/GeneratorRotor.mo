@@ -153,4 +153,91 @@ package GeneratorRotor
 <p><b>Expected:</b> with Ksplit = 1e4, both speeds rise as 0.1/(2&middot;(Hgen+Hexc)) &asymp; 0.0554 pu/s after 1 s plus a small GEN&ndash;EXC oscillation, and <b>dSPEED, dANGLE stay near zero</b> (|dSPEED| &lt; 1e-4 pu).
 Lower Ksplit (e.g. 200) and a visible rotor-body oscillation appears in <code>split.T_gen</code> and dSPEED, while the mean speed is still the same (the total inertia is unchanged).</p></html>"));
   end SingleVsSplit;
+
+  model TorqueStepBothEnds
+    "Torque step on the turbine end at 1 s, opposite step on the exciter end at 2 s: the rotor accelerates, then reaches a new equilibrium"
+    extends Modelica.Icons.Example;
+    parameter DataCenterMG.ComponentInventory.Generation.Examples.Data.FBMData d;
+    parameter Real Te = 0.9 "Electrical torque, pu";
+    parameter Real dT = 0.1 "Torque step on each end, pu";
+    parameter Real Kstiff = 1e4 "Rotor-body stiffness of the stiff split rotor, pu/rad";
+    parameter Real Kflex = 200 "Rotor-body stiffness of the flexible split rotor, pu/rad";
+    inner OpenIPSL.Electrical.SystemBase SysData(S_b=100e6, fn=60)
+      annotation (Placement(transformation(extent={{-100,80},{-60,100}})));
+    Modelica.Blocks.Sources.Step turbinePu(height=dT, offset=Te, startTime=1) "Turbine-end torque, pu"
+      annotation (Placement(transformation(extent={{-100,40},{-80,60}})));
+    Modelica.Blocks.Sources.Step exciterPu(height=-dT, offset=0, startTime=2) "Exciter-end torque, pu (a load: negative)"
+      annotation (Placement(transformation(extent={{100,40},{80,60}})));
+    Modelica.Blocks.Sources.Constant electricalPu(k=Te)
+      annotation (Placement(transformation(extent={{-100,-90},{-80,-70}})));
+    Modelica.Blocks.Sources.Constant angle0(k=0)
+      annotation (Placement(transformation(extent={{100,-90},{80,-70}})));
+
+    DataCenterMG.ComponentInventory.Generation.GenUnit.GeneratorRotor single(M_b=d.M_b, H=d.Hgen, D=0)
+      "One inertia"
+      annotation (Placement(transformation(extent={{-10,40},{10,60}})));
+    DataCenterMG.ComponentInventory.Generation.GenUnit.GeneratorRotorSplit stiff(M_b=d.M_b, H=d.Hgen, D=0,
+      alpha=0.5, Ksplit=Kstiff, Dsplit=0) "Two halves, very stiff body: must equal 'single'"
+      annotation (Placement(transformation(extent={{-10,0},{10,20}})));
+    DataCenterMG.ComponentInventory.Generation.GenUnit.GeneratorRotorSplit flexible(M_b=d.M_b, H=d.Hgen, D=0,
+      alpha=0.5, Ksplit=Kflex, Dsplit=0) "Two halves, flexible body: same mean speed, body oscillates"
+      annotation (Placement(transformation(extent={{-10,-40},{10,-20}})));
+
+    Modelica.Mechanics.Rotational.Sources.Torque turbine1(useSupport=false)
+      annotation (Placement(transformation(extent={{-40,40},{-20,60}})));
+    Modelica.Mechanics.Rotational.Sources.Torque turbine2(useSupport=false)
+      annotation (Placement(transformation(extent={{-40,0},{-20,20}})));
+    Modelica.Mechanics.Rotational.Sources.Torque turbine3(useSupport=false)
+      annotation (Placement(transformation(extent={{-40,-40},{-20,-20}})));
+    Modelica.Mechanics.Rotational.Sources.Torque exciter1(useSupport=false)
+      annotation (Placement(transformation(extent={{40,40},{20,60}})));
+    Modelica.Mechanics.Rotational.Sources.Torque exciter2(useSupport=false)
+      annotation (Placement(transformation(extent={{40,0},{20,20}})));
+    Modelica.Mechanics.Rotational.Sources.Torque exciter3(useSupport=false)
+      annotation (Placement(transformation(extent={{40,-40},{20,-20}})));
+    Modelica.Blocks.Math.Gain turbineNm(k=single.Tb) "pu -> N.m"
+      annotation (Placement(transformation(extent={{-72,40},{-52,60}})));
+    Modelica.Blocks.Math.Gain exciterNm(k=single.Tb) "pu -> N.m"
+      annotation (Placement(transformation(extent={{72,40},{52,60}})));
+
+    Real SPEED_expected "Analytic speed: dT/(2H)*(t-1) between 1 s and 2 s, constant after 2 s";
+    Real dSPEED_stiff "stiff.SPEED - single.SPEED, pu";
+    Real dSPEED_flex "flexible.SPEED - single.SPEED, pu";
+  equation
+    SPEED_expected = dT/(2*d.Hgen)*(min(max(time, 1), 2) - 1);
+    dSPEED_stiff = stiff.SPEED - single.SPEED;
+    dSPEED_flex = flexible.SPEED - single.SPEED;
+    connect(turbinePu.y, turbineNm.u) annotation (Line(points={{-79,50},{-74,50}}, color={0,0,127}));
+    connect(exciterPu.y, exciterNm.u) annotation (Line(points={{79,50},{74,50}}, color={0,0,127}));
+    connect(turbineNm.y, turbine1.tau) annotation (Line(points={{-51,50},{-42,50}}, color={0,0,127}));
+    connect(turbineNm.y, turbine2.tau) annotation (Line(points={{-51,50},{-46,50},{-46,10},{-42,10}}, color={0,0,127}));
+    connect(turbineNm.y, turbine3.tau) annotation (Line(points={{-51,50},{-46,50},{-46,-30},{-42,-30}}, color={0,0,127}));
+    connect(exciterNm.y, exciter1.tau) annotation (Line(points={{51,50},{42,50}}, color={0,0,127}));
+    connect(exciterNm.y, exciter2.tau) annotation (Line(points={{51,50},{46,50},{46,10},{42,10}}, color={0,0,127}));
+    connect(exciterNm.y, exciter3.tau) annotation (Line(points={{51,50},{46,50},{46,-30},{42,-30}}, color={0,0,127}));
+    connect(turbine1.flange, single.flange_a) annotation (Line(points={{-20,50},{-10,50}}));
+    connect(turbine2.flange, stiff.flange_a) annotation (Line(points={{-20,10},{-10,10}}));
+    connect(turbine3.flange, flexible.flange_a) annotation (Line(points={{-20,-30},{-10,-30}}));
+    connect(exciter1.flange, single.flange_b) annotation (Line(points={{20,50},{10,50}}));
+    connect(exciter2.flange, stiff.flange_b) annotation (Line(points={{20,10},{10,10}}));
+    connect(exciter3.flange, flexible.flange_b) annotation (Line(points={{20,-30},{10,-30}}));
+    connect(electricalPu.y, single.TELEC) annotation (Line(points={{-79,-80},{-60,-80},{-60,32},{-4,32},{-4,38}}, color={0,0,127}));
+    connect(electricalPu.y, stiff.TELEC) annotation (Line(points={{-79,-80},{-60,-80},{-60,-8},{-4,-8},{-4,-2}}, color={0,0,127}));
+    connect(electricalPu.y, flexible.TELEC) annotation (Line(points={{-79,-80},{-4,-80},{-4,-42}}, color={0,0,127}));
+    connect(angle0.y, single.ANGLE0) annotation (Line(points={{79,-80},{60,-80},{60,32},{4,32},{4,38}}, color={0,0,127}));
+    connect(angle0.y, stiff.ANGLE0) annotation (Line(points={{79,-80},{60,-80},{60,-8},{4,-8},{4,-2}}, color={0,0,127}));
+    connect(angle0.y, flexible.ANGLE0) annotation (Line(points={{79,-80},{4,-80},{4,-42}}, color={0,0,127}));
+    annotation (experiment(StopTime=4, Interval=0.0002, Tolerance=1e-08), Documentation(info="<html>
+<p>The test asked for in the 2026-11-27 meeting. A step on one end only makes the speed rise for ever (<code>TorqueStep</code>); a torque balance needs a torque on <b>both</b> ends.</p>
+<ul>
+<li>0&ndash;1 s: turbine torque 0.9 pu = Te, nothing moves.</li>
+<li>1 s: turbine torque +0.1 pu on <code>flange_a</code>: the rotor accelerates at 0.1/(2&middot;Hgen) &asymp; 0.0576 pu/s.</li>
+<li>2 s: a load of 0.1 pu on the exciter end, <code>flange_b</code>: the torques balance again and the speed <b>stays at 0.0576 pu</b>: the new equilibrium.</li>
+</ul>
+<p>Three rotors get the same torques: the one-inertia <code>GeneratorRotor</code>, a stiff split rotor (Ksplit = 1e4) and a flexible split rotor (Ksplit = 200).</p>
+<p><b>Expected (Dymola 2026x):</b> <code>single.SPEED</code> = <code>SPEED_expected</code> (difference 0); 0.0576 pu from 2 s on.
+<code>dSPEED_stiff</code> and <code>dSPEED_flex</code> stay at round-off (1e-14): SPEED of a split rotor is the speed of its centre of mass, and the total inertia and the torques are the same.
+What the stiffness changes is the twist of the body: <code>PHI[1] - PHI[2]</code> stays below 7e-5 rad for the stiff rotor and reaches 3e-3 rad for the flexible one.
+The body torque <code>flexible.T_gen</code> moves from 0.45 pu (half of Te carried to the exciter half) to 0.55 pu (plus the 0.1 pu exciter load), with an undamped body oscillation (Dsplit = 0) between 0.50 and 0.60 pu.</p></html>"));
+  end TorqueStepBothEnds;
 end GeneratorRotor;
