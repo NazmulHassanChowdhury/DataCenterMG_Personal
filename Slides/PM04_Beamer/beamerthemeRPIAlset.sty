@@ -1,0 +1,139 @@
+% RPI / ALSETLab Beamer theme, modelled on the group's PowerPoint template:
+% red title page with the RPI + ALSETLab logos, blue italic frame titles with the
+% ALSETLab logo and a thin rule, red footer with the RPI logo, page number and date.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeRPIAlset}
+
+\RequirePackage{tikz}
+\RequirePackage[most]{tcolorbox}
+\usetikzlibrary{positioning,arrows.meta,decorations.pathmorphing,decorations.pathreplacing,calc,shapes.geometric}
+
+\definecolor{rpired}{HTML}{D6001C}
+\definecolor{hdrblue}{HTML}{1A1AE6}
+\definecolor{subred}{HTML}{C00000}
+\definecolor{bodygrey}{HTML}{263238}
+\definecolor{softgrey}{HTML}{F4F4F4}
+\definecolor{okgreen}{HTML}{1E7B34}
+\definecolor{amber}{HTML}{B26B00}
+\definecolor{dymblue}{HTML}{1C6CC8}
+
+\newcommand{\talkdate}{12/01/2026}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.5cm,text margin right=0.5cm}
+\setbeamercolor{normal text}{fg=bodygrey}
+\setbeamercolor{structure}{fg=subred}
+\setbeamercolor{alerted text}{fg=subred}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries,shape=\itshape}
+\setbeamertemplate{itemize items}{\small\raise0.15ex\hbox{\textbullet}}
+\setbeamertemplate{itemize subitem}{\scriptsize\raise0.15ex\hbox{\textendash}}
+\setlength{\leftmargini}{1.0em}
+
+% ---------- page decoration (content pages) ----------
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+    % header rule and logo
+    \draw[rpired,line width=0.5pt] (0,\paperheight-1.08cm) -- (\paperwidth,\paperheight-1.08cm);
+    \node[anchor=north east,inner sep=0pt] at (\paperwidth-0.25cm,\paperheight-0.22cm)
+      {\includegraphics[height=0.62cm]{figures/logo_alset_black.png}};
+    % footer bar
+    \fill[rpired] (0,0) rectangle (\paperwidth,0.72cm);
+    \node[anchor=west,inner sep=0pt] at (0.25cm,0.36cm)
+      {\includegraphics[height=0.42cm]{figures/logo_rpi_white.png}};
+    \node[anchor=east,text=white,font=\scriptsize\sffamily,align=right,inner sep=0pt]
+      at (\paperwidth-0.35cm,0.36cm) {\insertframenumber\\[-1pt]{\tiny\talkdate}};
+  \end{tikzpicture}}
+
+\setbeamertemplate{footline}{\vspace*{0.78cm}}
+
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.12cm}%
+  \begin{minipage}[t][0.62cm][c]{0.8\paperwidth}
+    {\color{hdrblue}\usebeamerfont{frametitle}\insertframetitle}
+  \end{minipage}\par
+  \vspace*{0.24cm}%
+  \ifx\insertframesubtitle\@empty\else
+    {\color{subred}\normalsize\bfseries\upshape\insertframesubtitle\par}\vspace*{-0.05cm}%
+  \fi}
+
+% ---------- sections: structure only (no divider pages) ----------
+\AtBeginSection[]{}
+\newcommand{\sectionblurb}{}
+
+% ---------- boxes: why / expected / result ----------
+\tcbset{rpibox/.style={enhanced,boxrule=0.4pt,arc=1.5pt,left=3pt,right=3pt,top=2pt,bottom=2pt,
+  fonttitle=\bfseries\scriptsize,fontupper=\scriptsize,toptitle=0.5pt,bottomtitle=0.5pt,
+  colback=softgrey}}
+\newtcolorbox{whybox}[1][Why this]{rpibox,colframe=hdrblue!75!black,title=#1}
+\newtcolorbox{expbox}[1][Expected]{rpibox,colframe=amber,title=#1}
+\newtcolorbox{resbox}[1][Result (Dymola)]{rpibox,colframe=okgreen,title=#1}
+\newtcolorbox{notebox}[1][Note]{rpibox,colframe=subred,title=#1}
+
+% ---------- tables ----------
+\newcommand{\thd}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\hdr}{\rowcolor{subred}}
+\newcommand{\stripes}{\rowcolors{2}{softgrey}{white}}
+\newcommand{\pass}{\textcolor{okgreen}{\textbf{Pass}}}
+\newcommand{\todo}[1]{\textcolor{amber}{\textbf{#1}}}
+% model and package names: monospaced, may break after "." and "_"
+\ExplSyntaxOn
+\tl_new:N \l__rpi_mono_tl
+\NewDocumentCommand{\mono}{m}{
+  \tl_set:Nn \l__rpi_mono_tl {#1}
+  \tl_replace_all:Nnn \l__rpi_mono_tl {.} {.\hspace{0pt}}
+  \tl_replace_all:Nnn \l__rpi_mono_tl {\_} {\_\hspace{0pt}}
+  {\ttfamily \l__rpi_mono_tl}
+}
+\ExplSyntaxOff
+
+% ---------- title page ----------
+\newcommand{\rpititlepage}{%
+  {\setbeamertemplate{background}{%
+    \begin{tikzpicture}
+      \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+      \fill[white] (0,0) rectangle (\paperwidth,\paperheight);
+      \fill[rpired] (0,\paperheight-3.15cm) rectangle (\paperwidth,\paperheight-1.0cm);
+      \node[inner sep=0pt] (rpi) at (0.5\paperwidth,\paperheight-1.75cm)
+        {\includegraphics[height=0.95cm]{figures/logo_rpi_white.png}};
+      \node[inner sep=0pt] at (0.5\paperwidth,\paperheight-2.75cm)
+        {\includegraphics[height=0.55cm]{figures/logo_alset_white.png}};
+      \draw[black!60,line width=0.4pt] (0,\paperheight-3.85cm) -- (\paperwidth,\paperheight-3.85cm);
+      \fill[rpired] (0,0) rectangle (\paperwidth,\paperheight-3.95cm);
+    \end{tikzpicture}}%
+   \setbeamertemplate{footline}{}%
+   \begin{frame}[plain,noframenumbering]
+     \vspace*{3.35cm}
+     \begin{center}
+       {\color{white}\fontsize{13.5}{16}\selectfont\bfseries\inserttitle\par}
+       \vspace{0.22cm}
+       {\color{white}\fontsize{10.5}{12}\selectfont\bfseries\insertsubtitle\par}
+       \vspace{0.05cm}
+       {\color{white}\scriptsize\bfseries Date: \talkdate\par}
+     \end{center}
+     \vspace{0.05cm}
+     \begin{minipage}[t]{0.62\textwidth}\color{white}\scriptsize\bfseries
+       Md Nazmul Hassan Chowdhury\\ Research Assistant, ECSE, RPI, Troy, NY\\
+       {\color{yellow!80!orange}\mdseries chowdm5@rpi.edu}\\[3pt]
+       Luigi Vanfretti\\ Professor, ECSE, RPI, Troy, NY\\
+       {\color{yellow!80!orange}\mdseries vanfrl@rpi.edu}
+     \end{minipage}\hfill
+     \begin{minipage}[b]{0.3\textwidth}\raggedleft
+       {\color{yellow!80!orange}\small ALSETLab}
+     \end{minipage}
+   \end{frame}}}
+
+\newcommand{\rpiendpage}{%
+  {\setbeamertemplate{background}{%
+    \begin{tikzpicture}
+      \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+      \fill[rpired] (0,0) rectangle (\paperwidth,\paperheight);
+      \node[inner sep=0pt] at (0.5\paperwidth,0.56\paperheight)
+        {\includegraphics[height=2.0cm]{figures/logo_rpi_white.png}};
+      \node[inner sep=0pt] at (0.5\paperwidth,0.3\paperheight)
+        {\includegraphics[height=0.7cm]{figures/logo_alset_white.png}};
+    \end{tikzpicture}}%
+   \setbeamertemplate{footline}{}%
+   \begin{frame}[plain,noframenumbering]\end{frame}}}
+
+\mode<all>

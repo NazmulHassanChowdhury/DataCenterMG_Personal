@@ -1,0 +1,989 @@
+\documentclass[aspectratio=169,10pt,xcolor=table]{beamer}
+\usepackage{fontspec}
+\setsansfont{Arial}
+\setmonofont[Scale=0.9]{Consolas}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,tabularx,array,colortbl,makecell}
+\usetheme{RPIAlset}
+
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\arrayrulecolor{black!45}
+
+\title{Interoperable Modeling of Islanded \& Grid-Connected Data Center Microgrids}
+\subtitle{Progress Meeting 04}
+
+\newcommand{\fig}[2][]{\includegraphics[#1]{figures/#2}}
+\newcommand{\plotcap}[1]{{\scriptsize\bfseries\color{subred}#1}\\[-1pt]}
+
+\begin{document}
+
+\rpititlepage
+
+% =====================================================================
+\begin{frame}{Outline}{What is in this deck}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{enumerate}\small
+  \item[\textbf{0}] The project and the model library
+  \item[\textbf{1}] Generation: multi-mass generator unit
+    \begin{itemize}\scriptsize\item models, tests, IEEE First Benchmark Model (FBM) case 1-T\end{itemize}
+  \item[\textbf{2}] Data center loads
+    \begin{itemize}\scriptsize\item IT, cooling and site-support loads, tests, SMIB results\end{itemize}
+  \item[\textbf{3}] Grid-forming inverter REGFM\_A1
+    \begin{itemize}\scriptsize\item model, OpenIPSL implementation, validation against PSS/E\end{itemize}
+  \item[\textbf{4}] Validation status and next steps
+\end{enumerate}
+\column{0.46\textwidth}
+\begin{whybox}[How to read the test slides]
+Every test slide answers three questions:
+\begin{itemize}
+  \item \textbf{Why this test}: which part of the model it checks.
+  \item \textbf{Expected}: the result we must get if the model is right (analytic value, paper value or reference tool).
+  \item \textbf{Result}: what Dymola gives.
+\end{itemize}
+\end{whybox}
+\vspace{2pt}
+\begin{notebox}[Tools]
+All results: Dymola 2026x, OpenIPSL master (3.2.0-dev), phasor (RMS) simulation. Plots are exported from Dymola.
+\end{notebox}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{The Project: A Data Center Microgrid}{What we model and why}
+\begin{columns}[T]
+\column{0.56\textwidth}
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw=black!60,rounded corners=2pt,fill=softgrey,align=center,minimum width=2.45cm,minimum height=0.95cm,inner sep=2pt},
+  pkg/.style={font=\tiny\ttfamily,text=dymblue}]
+  \draw[line width=2.4pt,black!80] (0,0) -- (7.0,0) node[right,font=\scriptsize\bfseries]{bus};
+  \node[box] (gen) at (1.2,1.45) {Gas-turbine\\generator units};
+  \node[box] (bess) at (3.5,1.45) {Grid-forming\\BESS};
+  \node[box] (grid) at (5.8,1.45) {Utility grid\\(PCC breaker)};
+  \node[box] (dc) at (3.5,-1.45) {AI data center\\IT + cooling + support};
+  \foreach \n/\x in {gen/1.2,bess/3.5,grid/5.8} \draw[thick] (\n.south) -- (\x,0);
+  \draw[thick] (dc.north) -- (3.5,0);
+  \node[pkg,above=1pt of gen] {Generation};
+  \node[pkg,above=1pt of bess] {REGFM\_A1 / BESS};
+  \node[pkg,above=1pt of grid] {OpenIPSL};
+  \node[pkg,below=1pt of dc] {DataCenterLoads};
+\end{tikzpicture}
+\column{0.42\textwidth}
+\small
+\textbf{Goal}: a Modelica library, \mono{DataCenterMG}, to study a data center microgrid
+\begin{itemize}\scriptsize
+  \item \textbf{grid-connected}: utility grid, gas turbines and BESS share the load;
+  \item \textbf{islanded}: gas turbines and the grid-forming BESS must hold voltage and frequency alone.
+\end{itemize}
+\vspace{2pt}
+\textbf{Why it is hard}
+\begin{itemize}\scriptsize
+  \item AI training loads pulse at 1--20~Hz; turbine shaft modes are at 15--50~Hz.
+  \item Series capacitors give sub-synchronous resonance; faults give a DC-offset torque.
+  \item Inverters limit their current in a fault, unlike machines.
+\end{itemize}
+\end{columns}
+\vspace{0pt}
+\begin{whybox}[Task 1: component model inventory]
+Build each component, test it on its own, then validate it against a reference (PSS/E, papers, PSCAD/EMTP) before the components are combined into the microgrid (Task 2).
+\end{whybox}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Task 1: Component Inventory and Status}{Where each component stands}
+\scriptsize
+\stripes\begin{tabularx}{\textwidth}{L{2.35cm} Y L{1.7cm} L{3.4cm}}
+\hdr \thd{Component} & \thd{What it is} & \thd{Status} & \thd{Validation}\\
+SHAF25 & Multi-mass turbine shaft (springs and inertias) & \textcolor{okgreen}{\textbf{Done}} & Modes = FBM paper (0.02\,\%); PSS/E next\\
+GENDCO & Synchronous machine with DC-offset torque & \textcolor{okgreen}{\textbf{Done}} & Consistency with GENROU; PSS/E next\\
+Generator rotor & One inertia with two shaft ends (and split option) & \textcolor{okgreen}{\textbf{Done}} & Analytic swing equation; split $\to$ one inertia\\
+Generator unit & GENDCO + shaft + IEEET1 + GGOV1 & \textcolor{okgreen}{\textbf{Done}} & FBM case 1-T; torque = PMECH coupling\\
+Data center loads & IT (AI pulse), cooling (trip/restart), support & \textcolor{okgreen}{\textbf{Done}} & Consistency checks; PNNL patterns\\
+REGFM\_A1 & Droop grid-forming inverter (OpenIPSL) & \textcolor{okgreen}{\textbf{Done}} & \textbf{PSS/E (PNNL), 7 cases}\\
+REGFM\_B1 & Virtual synchronous machine inverter & \todo{Next} & PSS/E\\
+Dynamic lines & Lines with L and C states (network resonance) & \todo{Next} & PSCAD\\
+DC-link & DC-side dynamics of the converters & \todo{Next} & PSCAD\\
+\end{tabularx}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{DataCenterMG Package Structure}{Library \mono{DataCenterMG.ComponentInventory}}
+\begin{columns}[T]
+\column{0.68\textwidth}
+\scriptsize
+\stripes\begin{tabularx}{\linewidth}{L{2.45cm} Y}
+\hdr \thd{Package} & \thd{Contents}\\
+\mono{Generation.SHAF25} & \mono{BaseShaft}, \mono{Shaft\_Scalable} (N masses); tests \mono{FreeChain\_FBM}, \mono{FreeChain\_Kundur}, \mono{Loaded\_FBM}\\
+\mono{Generation.GenUnit} & \mono{GENDCO}, \mono{GeneratorRotor}, \mono{GeneratorRotorSplit}, \mono{MultiMassShaftMechInterface}, \mono{GENDCOTorqueCoupling}, \mono{GenUnitTcoupling}; tests \mono{GeneratorRotor} (4), \mono{Coupling} (2), \mono{GENDCO} (2)\\
+\mono{Generation.Examples} & FBM case 1-T: data, network, 5 unit examples, 6 step-by-step examples\\
+\mono{DataCenterLoads} & \mono{AITrainingLoad}, \mono{CoolingLoad}, \mono{SiteSupportLoad}, \mono{DataCenterLoad}; signals \mono{AITrainingPulse}, \mono{LoadProfilePlayback}; 7 examples\\
+OpenIPSL (dependency) & \mono{Electrical.GFCs.GFMs.REGFMA1}: REGFM\_A1 and its tests (by L.~Vanfretti)\\
+\end{tabularx}
+\column{0.3\textwidth}
+\centering
+\fig[width=\linewidth]{c_icons.png}\\[1pt]
+{\tiny Dymola icons: one-inertia rotor, split rotor, generator unit, data center load, REGFM\_A1}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\renewcommand{\sectionblurb}{Turbine shaft, generator rotor and machine as one unit, tested step by step and on the IEEE First Benchmark Model}
+\section{Generation: Multi-Mass Generator Unit}
+
+\begin{frame}{The Generator Unit as Masses and Springs}{Why one rigid rotor is not enough}
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  m/.style={draw=black!70,fill=dymblue!25,minimum width=0.95cm,minimum height=0.8cm,rounded corners=1pt},
+  g/.style={draw=black!70,fill=subred!25,minimum width=1.2cm,minimum height=1.0cm,rounded corners=1pt},
+  spr/.style={decorate,decoration={zigzag,segment length=3pt,amplitude=2.2pt},thick}]
+  \node[m] (hp) at (0,0) {HP};
+  \node[m] (ip) at (1.8,0) {IP};
+  \node[m] (la) at (3.6,0) {LPA};
+  \node[m] (lb) at (5.4,0) {LPB};
+  \node[g] (ge) at (7.4,0) {GEN};
+  \node[m,minimum width=0.7cm] (ex) at (9.2,0) {EXC};
+  \foreach \a/\b in {hp/ip,ip/la,la/lb,lb/ge,ge/ex} \draw[spr] (\a.east) -- (\b.west);
+  \foreach \n/\p in {hp/30,ip/26,la/22,lb/22} \draw[-{Latex},thick,okgreen] ($(\n.north)+(0,0.55)$) -- (\n.north) node[pos=0,above]{$T_m\!\cdot\!\p\%$};
+  \draw[-{Latex},thick,subred] ($(ge.south)+(0,-0.55)$) -- (ge.south) node[pos=0,below]{$-T_e$ (stator field)};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},black!60] ($(hp.south west)+(0,-0.15)$) -- ($(lb.south east)+(0,-0.15)$) node[midway,below=4pt]{\mono{SHAF25} turbine shaft};
+  \draw[decorate,decoration={brace,amplitude=4pt},black!60] ($(ge.north west)+(0,0.15)$) -- ($(ge.north east)+(0,0.15)$) node[midway,above=4pt]{\mono{GeneratorRotor}};
+  \node[font=\tiny,text=black!60] at (8.3,0.32) {flange\_b};
+  \node[font=\tiny,text=black!60] at (6.5,0.32) {flange\_a};
+\end{tikzpicture}
+\vspace{4pt}
+\begin{columns}[T]
+\column{0.32\textwidth}
+\begin{whybox}[Why masses and springs]
+A steam/gas turbine train is 6 masses on one shaft. Faults and series capacitors excite \textbf{torsional modes} (15--50~Hz) that a single inertia cannot show.
+\end{whybox}
+\column{0.32\textwidth}
+\begin{whybox}[Why a two-ended rotor]
+The generator sits between turbine and exciter: turbine torque enters at \mono{flange\_a}, exciter torque at \mono{flange\_b}, $T_e$ acts on the rotor body.
+\end{whybox}
+\column{0.32\textwidth}
+\begin{whybox}[Why GENDCO]
+A fault near the machine gives a decaying \textbf{DC offset} in the stator current and a 60~Hz pulsating torque; GENROU leaves it out.
+\end{whybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Generation Models}{What each block is and where it is used}
+\scriptsize
+\stripes\begin{tabularx}{\textwidth}{L{3.6cm} Y L{3.3cm}}
+\hdr \thd{Model} & \thd{What it is} & \thd{Used in}\\
+\mono{SHAF25.Shaft\_Scalable} & N inertias joined by spring-dampers; H in s, K in pu torque/el.\,rad; turbine torque split per mass & Turbine and exciter shafts\\
+\mono{GenUnit.GENDCO} & GENROU + stator flux transients through $X_{ext}$ ($k_{dc}=(X''_d+X_{ext})/X''_d$): DC-offset torque & All FBM examples\\
+\mono{GenUnit.GeneratorRotor} & Generator rotor: \textbf{one inertia}, two shaft ends, swing equation & Default rotor of the unit\\
+\mono{GenUnit.GeneratorRotorSplit} & Rotor as \textbf{two halves} joined by a spring; gives the torque inside the rotor body & Optional (redeclare)\\
+\mono{GenUnit.MultiMassShaftMechInterface} & Turbine shaft + generator rotor + exciter shaft as one block & \mono{GenUnitTcoupling}\\
+\mono{GenUnit.GENDCOTorqueCoupling} & GENDCO without its own swing equation: speed and angle come from the rotor & \mono{GenUnitTcoupling}\\
+\mono{GenUnit.GenUnitTcoupling} & Complete unit: GENDCO + IEEET1 + GGOV1 + multi-mass shaft (torque coupled) & FBM case 1-T\\
+\mono{GenUnit.GenUnit} & Same unit with PMECH coupling (machine keeps its swing equation) & Reference for the above\\
+\end{tabularx}
+\end{frame}
+
+\begin{frame}{GeneratorRotor: One Inertia With Two Shaft Ends}{The default generator rotor}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering
+\fig[width=\linewidth,height=4.8cm,keepaspectratio]{d_GeneratorRotor.png}\\
+{\tiny Dymola diagram. Dashed blue: inputs used in the text layer.}
+\column{0.48\textwidth}
+\small
+\[
+J\,\frac{d\omega}{dt}=\tau_{a}+\tau_{b}-\Big(T_e+\frac{D\,w}{1+w}\Big)T_b
+\]
+{\scriptsize $J=2H M_b/\omega_m^2$, $T_b=M_b/\omega_m$, $\omega_m=2\pi f\cdot 2/p$; $w$ = speed deviation in pu.}
+\vspace{3pt}
+\begin{whybox}[How it is built]
+\begin{itemize}
+  \item \mono{rotor}: one \mono{Inertia}; turbine on \mono{flange\_a}, exciter on \mono{flange\_b}.
+  \item \mono{electrical}: torque $-T_e T_b$ on the body (not through a shaft).
+  \item \mono{damping}: torque $-D\,w/(1+w)\,T_b$ (OpenIPSL term).
+\end{itemize}
+\end{whybox}
+\begin{expbox}[Check]
+Divided by $T_b$ it is the OpenIPSL swing equation $2H\dot w=(P_m-Dw)/(1+w)-T_e$.
+\end{expbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{GeneratorRotorSplit: Rotor as Two Halves}{Same interface; shows the torque inside the generator body}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering
+\fig[width=\linewidth,height=5.2cm,keepaspectratio]{d_GeneratorRotorSplit.png}
+\column{0.48\textwidth}
+\small
+\[ \alpha J\,\dot\omega_T=\tau_a-T_{body}-\alpha(T_e+T_d)T_b \]
+\[ (1-\alpha)J\,\dot\omega_E=\tau_b+T_{body}-(1-\alpha)(T_e+T_d)T_b \]
+\[ T_{body}=c\,\Delta\varphi+d\,\Delta\omega,\quad c=K_{split}T_b\tfrac{p}{2} \]
+\begin{whybox}[Why]
+Turbine and exciter act on \textbf{different ends} of the generator; the split gives the body torque \mono{T\_gen}, which a rigid rotor cannot.
+\end{whybox}
+\begin{expbox}[Check]
+Total inertia unchanged; for $K_{split}\to\infty$ the halves lock and the result must equal \mono{GeneratorRotor}.
+\end{expbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{GENDCO: Machine With DC-Offset Torque}{Test \mono{GenUnit.Tests.GENDCO}: GENDCO vs GENROU in the OpenIPSL SMIB}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\plotcap{Electrical torque at fault (2.00 s) and clearing (2.15 s)}
+\fig[width=\linewidth]{gendco_te.png}
+\column{0.46\textwidth}
+\begin{whybox}[Why this test]
+GENDCO must give the \textbf{same steady state} as GENROU and add only the DC-offset torque in a fault. The SMIB with a solid fault is the simplest case that shows both.
+\end{whybox}
+\begin{expbox}
+\begin{itemize}
+  \item Before the fault: $T_e=0.400$ pu for both.
+  \item During the fault GENROU falls smoothly; GENDCO oscillates and decays (time constant $\approx$ 42 ms).
+\end{itemize}
+\end{expbox}
+\begin{resbox}
+\begin{itemize}
+  \item Steady state: 0.39994 pu for both.
+  \item Fault: GENROU 0.085 to 0.095 pu; GENDCO $-1.12$ to $1.90$ pu, decaying after clearing.
+\end{itemize}
+\end{resbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Generation Tests: Overview}{What each test checks, and the outcome}
+\scriptsize
+\stripes\begin{tabularx}{\textwidth}{L{3.6cm} Y L{3.3cm} L{1.0cm}}
+\hdr \thd{Test} & \thd{Why (what it checks)} & \thd{Expected} & \thd{Outcome}\\
+\mono{SHAF25.Test.FreeChain\_FBM} & Inertia and stiffness unit conversions of the shaft & FBM modes 15.71, 20.21, 25.55, 32.28, 47.46 Hz & \pass\\
+\mono{GeneratorRotor.TorqueStep} & Swing equation and sign convention, one shaft end & Speed ramp $0.1/(2H)$ & \pass\\
+\mono{GeneratorRotor.HeldAtSynchronousSpeed} & Reference frame: synchronous speed is $w=0$ & Exciter-end torque $= T_m - T_e$ & \pass\\
+\mono{GeneratorRotor.SingleVsSplit} & Split rotor reduces to one inertia when stiff & $|\Delta\mathrm{SPEED}|<10^{-4}$ pu & \pass\\
+\mono{GeneratorRotor.TorqueStepBothEnds} & Torque balance between both shaft ends & New equilibrium speed & \pass\\
+\mono{GENDCO.SMIB\_GENROU / \_GENDCO} & DC-offset torque only in transients & Same steady state & \pass\\
+\mono{Coupling.SMIB\_LumpedMass / \_MultiMassShaft} & Multi-mass shaft around a machine & Same slow swing as lumped & Runs\\
+\end{tabularx}
+\vspace{3pt}
+\begin{notebox}[Reading]
+``Pass'' means the Dymola result equals the expected value within solver tolerance (numbers on the next slides).
+\end{notebox}
+\end{frame}
+
+\begin{frame}{Test: Shaft Torsional Modes}{\mono{SHAF25.Test.FreeChain\_FBM}: six-mass FBM shaft, no machine, linearized}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{whybox}[Why this test]
+The shaft data (H in s, K in pu torque per electrical radian) must be converted to SI inertias and spring constants. If a conversion is wrong, the natural frequencies move. The FBM paper lists the modes of this shaft, so they are an exact target.
+\end{whybox}
+\begin{expbox}[How]
+Free chain (no electrical torque) linearized in Dymola at $t=0$; eigenvalues of the $A$ matrix (12 states).
+\end{expbox}
+\column{0.46\textwidth}
+\small
+\stripes\begin{tabular}{c c c}
+\hdr \thd{Mode} & \thd{FBM paper (Hz)} & \thd{Dymola (Hz)}\\
+0 & 0 & 0\\
+1 & 15.71 & 15.712\\
+2 & 20.21 & 20.211\\
+3 & 25.55 & 25.547\\
+4 & 32.28 & 32.285\\
+5 & 47.46 & 47.456\\
+\end{tabular}
+\vspace{4pt}
+\begin{resbox}
+All five torsional modes within 0.02\,\% of the paper; damping zero as in the data (largest real part $1\times10^{-6}$).
+\end{resbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Tests: Torque Step and Held Rotor}{\mono{GeneratorRotor.TorqueStep} and \mono{.HeldAtSynchronousSpeed}}
+\begin{columns}[T]
+\column{0.49\textwidth}
+\plotcap{TorqueStep: +0.1 pu turbine torque at 1 s, H = 1.5 s}
+\fig[width=\linewidth,height=2.5cm,keepaspectratio]{gen_torquestep.png}
+\begin{whybox}[Why]
+Simplest check of the swing equation and of the pu $\to$ N\,m conversion ($\times T_b$).
+\end{whybox}
+\begin{resbox}
+Expected $0.1/(2\cdot1.5)=0.0333$ pu/s, 0.0667 pu at 3 s. Dymola: 0.06667 pu; error $4\times10^{-17}$.
+\end{resbox}
+\column{0.49\textwidth}
+\plotcap{Held: exciter end fixed at synchronous speed}
+\fig[width=\linewidth,height=2.5cm,keepaspectratio]{gen_held.png}
+\begin{whybox}[Why]
+Checks the reference frame: synchronous speed is $w=0$ (not $2\pi f$). The torque leaving the exciter end must be $T_m-T_e$.
+\end{whybox}
+\begin{resbox}
+SPEED stays 0; exciter-end torque 0 before 1 s and 0.100 pu after: as expected.
+\end{resbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Test: Split Rotor vs One Inertia}{\mono{GeneratorRotor.SingleVsSplit}: FBM generator and exciter, $K_{split}=10^4$ pu/rad}
+\begin{columns}[T]
+\column{0.49\textwidth}
+\plotcap{Speed of both rotors (+0.1 pu turbine torque at 1 s)}
+\fig[width=\linewidth,height=3.10cm,keepaspectratio]{gen_svs.png}
+\column{0.49\textwidth}
+\plotcap{Difference split $-$ one inertia}
+\fig[width=\linewidth,height=3.10cm,keepaspectratio]{gen_svs_d.png}
+\end{columns}
+\vspace{2pt}
+\begin{columns}[T]
+\column{0.32\textwidth}
+\begin{whybox}[Why this test]
+The split rotor is only trustworthy if it reduces to the one-inertia rotor when the body is very stiff.
+\end{whybox}
+\column{0.32\textwidth}
+\begin{expbox}
+Speed slope $0.1/(2(H_{gen}+H_{exc}))=0.0554$ pu/s; $|\Delta\mathrm{SPEED}|<10^{-4}$ pu.
+\end{expbox}
+\column{0.32\textwidth}
+\begin{resbox}
+0.1108 pu at 3 s (slope 0.0554); $|\Delta\mathrm{SPEED}|\le1.6\times10^{-7}$ pu (stiff body ringing, undamped).
+\end{resbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Test: Torque Step on Both Shaft Ends}{\mono{GeneratorRotor.TorqueStepBothEnds}: a torque balance gives a new equilibrium}
+\begin{columns}[T]
+\column{0.33\textwidth}
+\plotcap{Speed}
+\fig[width=\linewidth,height=3.05cm,keepaspectratio]{gen_both_speed.png}
+\column{0.33\textwidth}
+\plotcap{Body torque, zoom at 1 s}
+\fig[width=\linewidth,height=3.05cm,keepaspectratio]{gen_both_tgen.png}
+\column{0.33\textwidth}
+\plotcap{Body torque, zoom at 2 s}
+\fig[width=\linewidth,height=3.05cm,keepaspectratio]{gen_both_tgen2.png}
+\end{columns}
+\vspace{2pt}
+\begin{columns}[T]
+\column{0.32\textwidth}
+\begin{whybox}[Why this test]
+A step on one end makes the speed rise for ever. With +0.1 pu on the turbine end (1 s) and a 0.1 pu load on the exciter end (2 s) the torques balance: the rotor must stop accelerating.
+\end{whybox}
+\column{0.32\textwidth}
+\begin{expbox}
+Ramp $0.1/(2H_{gen})=0.0576$ pu/s from 1 to 2 s, then constant. Same mean speed for one inertia and split rotors; body torque $0.45\to0.55$ pu.
+\end{expbox}
+\column{0.32\textwidth}
+\begin{resbox}
+0.0576 pu after 2 s (flat); error vs analytic 0; split vs one inertia $10^{-14}$. Body twist $6.5\times10^{-5}$ rad (K=$10^4$), $3.0\times10^{-3}$ rad (K=200).
+\end{resbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{FBM Case 1-T: Network and Data}{IEEE First Benchmark Model (1977), case 1-T, positive sequence}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\centering
+\fig[width=\linewidth,height=3.0cm,keepaspectratio]{d_FBM_Tcoupling.png}\\
+{\tiny \mono{GenUnitTcoupling\_Case1T\_GENDCO\_IEEET1}: unit -- transformer -- line -- series capacitor -- system -- infinite bus; fault at bus B}
+\vspace{4pt}
+\begin{whybox}[Why the FBM]
+The standard SSR benchmark: published machine, shaft and network data, so every number in the model can be traced and the shaft results compared with the paper.
+\end{whybox}
+\column{0.43\textwidth}
+\scriptsize
+\stripes\begin{tabular}{L{2.0cm} L{3.3cm}}
+\hdr \thd{Item} & \thd{Value (pu, 892.4 MVA)}\\
+Generator & 892.4 MVA, Navajo unit\\
+$X_d,\ X'_d,\ X''_d$ & 1.79, 0.169, 0.135\\
+$H$ HP, IP, LPA, LPB & 0.093, 0.156, 0.859, 0.884 s\\
+$H$ GEN/EXC & 0.868/0.034 s\\
+Transformer, line & $j0.14$; $0.02+j0.50$\\
+Series capacitor & $-j0.371$ (case 1-T)\\
+Operating point & P = 0.9, PF 0.9 lag\\
+Fault & bus B, $jX_F=0.04$, 1.000--1.075 s\\
+\end{tabular}
+\end{columns}
+\end{frame}
+
+\begin{frame}{FBM Examples: What Each One Means}{Built up one component at a time}
+\scriptsize
+\stripes\begin{tabularx}{\textwidth}{L{4.6cm} Y L{2.3cm}}
+\hdr \thd{Example} & \thd{Meaning} & \thd{Purpose}\\
+\mono{StepByStepTests.FBM\_Case1T\_Base} & Network + six-mass shaft + GENROU, constant field, frozen governor (partial base) & Common base\\
+\mono{...Case1T\_GENROU\_ConstEFD\_Frozen} & FBM replica: GENROU, constant EFD, constant PMECH & Reproduce the paper\\
+\mono{...Case1T\_GENROU\_ConstEFD\_Active} & As above with an active GGOV1 (generic settings) & Governor effect\\
+\mono{...Case1T\_GENDCO\_ConstEFD\_Frozen} & GENDCO instead of GENROU & DC-offset effect\\
+\mono{...Case1T\_GENROU\_IEEET1\_Frozen} & GENROU with IEEET1 exciter & Exciter effect\\
+\mono{...Case1T\_GENDCO\_IEEET1\_Frozen} & Full unit: shaft + GENDCO + IEEET1 + GGOV1 & All together\\
+\mono{GenUnit\_Case1T\_GENROU\_ConstEFD} & Same as replica, unit as one block (\mono{GenUnit}) & Block check\\
+\mono{GenUnit\_Case1T\_GENDCO\_IEEET1} & Full unit as one block, \textbf{PMECH coupling} & Reference\\
+\mono{GenUnitTcoupling\_Case1T\_GENDCO\_IEEET1} & Full unit, \textbf{torque coupling} with \mono{GeneratorRotor} & New coupling\\
+\mono{GenUnitTcoupling\_Case1T\_SplitRotor} & As above with \mono{GeneratorRotorSplit} ($\alpha=0.5$, $K=200$) & Body torque\\
+\end{tabularx}
+\end{frame}
+
+\begin{frame}{FBM Result: PMECH vs Torque Coupling vs Split Rotor}{Full unit, fault at bus B 1.000--1.075 s}
+\begin{columns}[T]
+\column{0.33\textwidth}
+\plotcap{Electrical torque $T_e$}
+\fig[width=\linewidth,height=3.05cm,keepaspectratio]{gen_fbm_te.png}
+\column{0.33\textwidth}
+\plotcap{Rotor speed deviation}
+\fig[width=\linewidth,height=3.05cm,keepaspectratio]{gen_fbm_speed.png}
+\column{0.33\textwidth}
+\plotcap{Rotor-body torque (split rotor)}
+\fig[width=\linewidth,height=3.05cm,keepaspectratio]{gen_fbm_tgen.png}
+\end{columns}
+\vspace{2pt}
+\begin{columns}[T]
+\column{0.32\textwidth}
+\begin{whybox}[Why]
+The new torque coupling must not change the answer: with a rigid rotor it has to equal the PMECH unit.
+\end{whybox}
+\column{0.32\textwidth}
+\begin{expbox}
+Torque = PMECH coupling (solver tolerance); split rotor close to them in $T_e$, with a body torque that oscillates after the fault.
+\end{expbox}
+\column{0.32\textwidth}
+\begin{resbox}
+Torque vs PMECH: speed $4.2\times10^{-7}$ pu, $T_e$ $1\times10^{-4}$ pu apart. $T_e$: $-0.71$ to $2.15$ pu. Body torque 0.45 pu, $-0.20$ to $1.26$ pu after the fault.
+\end{resbox}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\renewcommand{\sectionblurb}{An 80 MW AI data center as three load types with their own dynamics, connected to an infinite bus}
+\section{Data Center Loads}
+
+\begin{frame}{The Data Center Load}{80 MW at compute loading, power usage effectiveness (PUE) 1.3}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \fill[dymblue!70] (0,0) rectangle (9.84,0.7) node[midway,white,font=\scriptsize\bfseries]{IT: $P_0/\mathrm{PUE}$ = 61.5 MW};
+  \fill[okgreen!70] (9.84,0) rectangle (12.16,0.7) node[midway,white,font=\scriptsize\bfseries]{cooling 14.5};
+  \fill[amber!80] (12.16,0) rectangle (12.8,0.7);
+  \node[above,font=\tiny] at (12.48,0.7) {support 4};
+  \draw[black!60] (0,-0.1) -- (12.8,-0.1);
+  \node[below,font=\tiny] at (0,-0.1) {0}; \node[below,font=\tiny] at (12.8,-0.1) {80 MW};
+\end{tikzpicture}
+\vspace{6pt}
+\begin{columns}[T]
+\column{0.32\textwidth}
+\begin{whybox}[IT load (AITrainingLoad)]
+GPUs: constant power. AI training alternates \textbf{compute} and \textbf{rest} phases, so the power pulses at 1--20 Hz (PNNL-38817 pattern).
+\end{whybox}
+\column{0.32\textwidth}
+\begin{whybox}[Cooling (CoolingLoad)]
+Motors and chillers \textbf{drop out} in a voltage sag and restart after a delay with a ramp. The rest of the site power: $P_0-P_{IT}-P_{sup}$.
+\end{whybox}
+\column{0.32\textwidth}
+\begin{whybox}[Site support (SiteSupportLoad)]
+Lighting and offices, $f_{support}\cdot P_0$ (5\,\%). Negligible dynamics: \textbf{constant impedance}.
+\end{whybox}
+\end{columns}
+\vspace{3pt}
+\begin{notebox}[Why split the site]
+The three parts react differently to voltage and to the AI pulses; one lumped ZIP load would hide the cooling trip and the pulsing.
+\end{notebox}
+\end{frame}
+
+\begin{frame}{Load Models}{\mono{DataCenterLoads}: each block and its role}
+\begin{columns}[T]
+\column{0.62\textwidth}
+\scriptsize
+\stripes\begin{tabularx}{\linewidth}{L{2.7cm} Y}
+\hdr \thd{Model} & \thd{What it is}\\
+\mono{Loads.DataCenterLoad} & Site = IT + cooling + support, split by PUE and $f_{support}$\\
+\mono{Loads.AITrainingLoad} & IT load (ZIP, constant power) scaled by the AI pulse or a profile\\
+\mono{Loads.CoolingLoad} & ZIP load with under-voltage trip, restart delay and ramp\\
+\mono{Loads.SiteSupportLoad} & Constant-impedance load\\
+\mono{Loads.ZIP\_ExtInput} & ZIP load with an external multiplier input\\
+\mono{Loads.BaseClasses.baseZIPScaled} & Common base: current injection $i=(G-jB)v$\\
+\mono{Signals.AITrainingPulse} & Compute/rest pulse (PNNL \mono{load\_ai\_train})\\
+\mono{Signals.LoadProfilePlayback} & Plays a measured or synthetic profile\\
+\end{tabularx}
+\column{0.36\textwidth}
+\centering
+\fig[width=\linewidth,height=4.6cm,keepaspectratio]{d_DataCenterLoad.png}\\
+{\tiny \mono{DataCenterLoad} in Dymola: one pin, three loads; the IT multiplier input is dashed.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{IT Load Signal: AI Training Pulse}{\mono{Examples.AITrainingPulseTest}: waveform check of \mono{Signals.AITrainingPulse}}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\plotcap{Raw and filtered multiplier}
+\fig[width=\linewidth]{pulse2.png}
+\column{0.43\textwidth}
+\scriptsize
+\stripes\begin{tabular}{L{1.4cm} L{0.7cm} L{2.4cm}}
+\hdr \thd{Parameter} & \thd{Value} & \thd{Meaning}\\
+\mono{f\_slow} & 1 Hz & compute/rest cycle\\
+\mono{D\_slow} & 0.7 & share of compute phase\\
+\mono{n\_fast} & 10 & 10 Hz compute blocks\\
+\mono{D\_fast} & 0.5 & duty of each block\\
+\mono{P\_rest} & 0.6 pu & resting load\\
+\mono{T\_step} & 5 ms & power-supply filter\\
+\end{tabular}
+\vspace{3pt}
+\begin{whybox}[Why this test]
+Check the shape before the pulse drives a load: period, duty cycles and levels.
+\end{whybox}
+\begin{resbox}
+1 Hz cycle with 0.7 s of 10 Hz blocks, levels 1.0 and 0.6, 5 ms edges: as specified.
+\end{resbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Cooling Load: Under-Voltage Trip and Restart}{\mono{Examples.SMIB\_CoolingOnly}: cooling alone through a fault at 4.00--4.15 s}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  st/.style={draw=black!60,rounded corners=3pt,fill=softgrey,minimum width=1.9cm,minimum height=0.75cm,align=center},
+  ar/.style={-{Latex},thick}]
+  \node[st] (c) at (0,0) {Connected\\$k=1$};
+  \node[st] (t) at (3.6,0) {Tripped\\$k=0$};
+  \node[st] (r) at (1.8,-2.0) {Ramping\\$\dot k=0.5$/s};
+  \draw[ar] (c) -- node[above,font=\tiny,align=center]{$v<0.7$ pu\\for 20 ms} (t);
+  \draw[ar] (t) -- node[right,font=\tiny,align=left]{$\ge2$ s off\\and $v\ge0.9$} (r);
+  \draw[ar] (r) -- node[left,font=\tiny]{$k=1$} (c);
+\end{tikzpicture}
+\vspace{4pt}
+\begin{whybox}[Why]
+Contactors and drives drop out in a sag; restarting all at once would cause a second dip, so they wait and ramp.
+\end{whybox}
+\column{0.48\textwidth}
+\plotcap{Measured voltage and connection state}
+\fig[width=\linewidth,height=3.20cm,keepaspectratio]{cool_vk.png}
+\begin{resbox}
+Trips at 4.028 s (sag 0.44 pu); restarts at 6.03 s (2 s later, $v\ge0.9$); fully back at 8.03 s: as designed.
+\end{resbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Numerical Robustness: Current-Injection Form}{Why the load equations were rewritten}
+\begin{columns}[T]
+\column{0.49\textwidth}
+\begin{notebox}[Before: power form]
+\[ P+jQ = k\,P_0\,v^2+\dots,\qquad i=\frac{(P+jQ)^*}{v^*} \]
+$v=0$ is also a solution. After a fault the Newton solver could land on it: the load collapsed to $v=0$ and never recovered.
+\end{notebox}
+\column{0.49\textwidth}
+\begin{resbox}[After: current injection]
+\[ i=(G-jB)\,v,\qquad G,B\ \text{from the ZIP terms, bounded} \]
+$v=0$ gives $i=0$: no false root. Same power at the operating point; PSS/E low-voltage characteristic (PQBRAK = 0.7) kept.
+\end{resbox}
+\end{columns}
+\vspace{6pt}
+\centering
+\scriptsize
+\stripes\begin{tabular}{L{4.2cm} c c}
+\hdr \thd{SMIB\_DataCenter in Dymola} & \thd{Before} & \thd{After}\\
+Solver failures (division by zero) & 72{,}120 & 0\\
+CPU time & 20.4 s & 0.16 s\\
+Voltage right after clearing & 0 pu (collapsed) & 0.99 pu\\
+Cooling restart & never & 6.03 s\\
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Load Examples: What Each One Means}{All on an infinite bus behind $X=0.1$ pu (100 MVA base)}
+\begin{columns}[T]
+\column{0.64\textwidth}
+\scriptsize
+\stripes\begin{tabularx}{\linewidth}{L{2.5cm} Y L{2.9cm}}
+\hdr \thd{Example} & \thd{Meaning} & \thd{Expected}\\
+\mono{AITrainingPulseTest} & Pulse signal only & 1 Hz / 10 Hz pattern, levels 1.0 / 0.6\\
+\mono{PlaybackLoadTest} & IT load follows a profile: NERC ramp 1.9 pu/s for 250 ms, then steps & Voltage follows the load steps\\
+\mono{SMIB\_DataCenter} & Whole site: pulses from 1 s, fault $X=0.08$ pu at 4.00--4.15 s & Sag 0.44 pu, recovery 0.99 pu, cooling trip and restart\\
+\mono{SMIB\_SeparateLoads} & Each load on its own cable, bus and breaker & Same bus voltage as the lumped site\\
+\mono{SMIB\_SupportOnly} & Support load alone & Constant-impedance response\\
+\mono{SMIB\_ITOnly} & IT load alone & Pulsing, no trip\\
+\mono{SMIB\_CoolingOnly} & Cooling alone & Trip in the sag, restart after 2 s, ramp\\
+\end{tabularx}
+\column{0.34\textwidth}
+\plotcap{PlaybackLoadTest}
+\fig[width=\linewidth,height=2.9cm,keepaspectratio]{playback.png}
+\begin{whybox}[Why separate loads]
+If a case fails, switching loads off one at a time shows which load causes it.
+\end{whybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Result: SMIB\_DataCenter}{AI pulses from 1 s; fault $X=0.08$ pu at the data center bus, 4.00--4.15 s}
+\begin{columns}[T]
+\column{0.33\textwidth}
+\plotcap{Data center bus voltage}
+\fig[width=\linewidth,height=3.05cm,keepaspectratio]{load_v.png}
+\column{0.33\textwidth}
+\plotcap{Load powers (pu, 100 MVA)}
+\fig[width=\linewidth,height=3.05cm,keepaspectratio]{load_p.png}
+\column{0.33\textwidth}
+\plotcap{Cooling connection}
+\fig[width=\linewidth,height=3.05cm,keepaspectratio]{load_k.png}
+\end{columns}
+\vspace{2pt}
+\begin{columns}[T]
+\column{0.32\textwidth}
+\begin{whybox}[Why]
+The whole site in one event: pulsing IT load, a deep sag, cooling trip and restart.
+\end{whybox}
+\column{0.32\textwidth}
+\begin{expbox}
+0.986 pu before; deep sag in the fault; full recovery at clearing; IT keeps pulsing; cooling back about 4 s after the fault.
+\end{expbox}
+\column{0.32\textwidth}
+\begin{resbox}
+0.986 $\to$ 0.44 $\to$ 0.99 pu; cooling out 4.03 s, restart 6.03 s, back 8.03 s; no solver warnings, 0.16 s CPU.
+\end{resbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Result: SMIB\_SeparateLoads}{Each load on its own branch (cable, bus, breaker)}
+\begin{columns}[T]
+\column{0.36\textwidth}
+\centering
+\fig[width=\linewidth,height=4.0cm,keepaspectratio]{d_SeparateLoads.png}
+\begin{whybox}[Why]
+A test bench to isolate each load; breakers can open any branch during the run.
+\end{whybox}
+\column{0.31\textwidth}
+\plotcap{Bus voltages}
+\fig[width=\linewidth,height=3.10cm,keepaspectratio]{sep_v.png}
+\begin{expbox}
+Same main-bus voltage as the lumped site.
+\end{expbox}
+\column{0.31\textwidth}
+\plotcap{Load powers}
+\fig[width=\linewidth,height=3.10cm,keepaspectratio]{sep_p.png}
+\begin{resbox}
+Main bus 0.9908 pu vs 0.9909 pu lumped; all three single-load variants run.
+\end{resbox}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\renewcommand{\sectionblurb}{The droop-controlled grid-forming inverter of PNNL, implemented in OpenIPSL by L. Vanfretti and validated against PSS/E}
+\section{Grid-Forming Inverter REGFM\_A1}
+
+\begin{frame}{REGFM\_A1: What It Is}{WECC generic droop-controlled grid-forming inverter (PNNL-35110, 2023)}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \draw[thick] (0,0) circle (0.42) node{$E\angle\delta$};
+  \draw[thick] (0.42,0) -- (1.0,0);
+  \draw[thick,fill=softgrey] (1.0,-0.15) rectangle (2.0,0.15);
+  \node[above] at (1.5,0.15) {$R_a+jX_L$};
+  \draw[thick] (2.0,0) -- (3.2,0);
+  \draw[line width=2pt] (3.2,-0.5) -- (3.2,0.5) node[above]{$V\angle\theta$};
+  \draw[thick] (3.2,0) -- (4.0,0) node[right]{grid};
+  \draw[-{Latex},thick,subred] (2.2,-0.3) -- (2.9,-0.3) node[midway,below]{$P,Q,I$};
+  \node[draw,rounded corners,fill=dymblue!12,align=center] (pf) at (-0.2,-1.6) {P--f droop\\$\to\delta$};
+  \node[draw,rounded corners,fill=dymblue!12,align=center] (qv) at (1.8,-1.6) {Q--V droop\\$\to E$};
+  \node[draw,rounded corners,fill=subred!12,align=center] (cl) at (0.8,-2.7) {current limiter};
+  \draw[-{Latex}] (pf) -- (-0.1,-0.42); \draw[-{Latex}] (qv) -- (0.3,-0.34); \draw[-{Latex},subred] (cl.west) -| (-0.9,-0.2) -- (-0.42,-0.05);
+\end{tikzpicture}
+\[ P\approx\frac{EV}{X_L}(\delta-\theta),\qquad Q\approx\frac{E(E-V)}{X_L} \]
+\column{0.48\textwidth}
+\begin{whybox}[Why grid-forming]
+A grid-following inverter needs a grid to follow. A \textbf{grid-forming} inverter is a voltage source: it can supply an island and share load like a machine. The data center BESS must do that when the microgrid is islanded.
+\end{whybox}
+\begin{whybox}[Why this model]
+REGFM\_A1 is the first generic positive-sequence GFM model (WECC/PNNL), available in PSS/E: a common reference for utilities and vendors.
+\end{whybox}
+\begin{notebox}[Coupling reactance]
+$X_L$ (0.05--0.25 pu) decouples P (angle) from Q (magnitude), which is what makes droop control work.
+\end{notebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{REGFM\_A1: Control}{P--f droop, Q--V droop and limiters}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\small
+\textbf{P--f droop and overload control}
+\[ \omega=\omega_0+m_p\,(P_{ref}-P_{inv})+\Delta\omega_{lim},\qquad \delta=\int\omega\,dt \]
+\scriptsize PI loops ($k_{ppmax}$, $k_{ipmax}$) keep $P_{min}\le P\le P_{max}$.\\[4pt]
+\small\textbf{Q--V droop}
+\[ V_{cmd}=V_{ref}+m_q\,(Q_{ref}-Q_{inv}) \]
+\scriptsize VFlag = 1: PI ($k_{pv},k_{iv}$) on the terminal voltage gives $E$, limited to $[E_{min},E_{max}]$; VFlag = 0: $E$ directly. PI loops ($k_{pqmax},k_{iqmax}$) keep $Q_{min}\le Q\le Q_{max}$. Measurements filtered with $T_{pf},T_{qf},T_{vf}$.
+\column{0.48\textwidth}
+\scriptsize
+\stripes\begin{tabular}{L{1.65cm} L{1.2cm} L{2.0cm}}
+\hdr \thd{Symbol} & \thd{PNNL value} & \thd{Meaning}\\
+$X_L$ & 0.15 pu & coupling reactance\\
+$m_p$, $m_q$ & 0.01, 0.05 & droop gains\\
+$k_{pv}$, $k_{iv}$ & 0, 5.86 & voltage PI\\
+$P_{max}$, $P_{min}$ & 0.9, 0 & P limits\\
+$Q_{max}$, $Q_{min}$ & $\pm$0.44 & Q limits\\
+$E_{max}$, $E_{min}$ & 1.15, 0 & E limits\\
+$I_{max}$ & 2.0 pu & fault current limit\\
+VFlag & 1 & regulate terminal V\\
+QVFlag & 1 & plant changes $V_{ref}$\\
+\end{tabular}
+\end{columns}
+\end{frame}
+
+\begin{frame}{REGFM\_A1: Fault Current Limiter}{Clamp (as in PSS/E) or virtual resistor}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering
+\fig[width=\linewidth,height=4.3cm,keepaspectratio]{d_ClampOrVR.png}\\
+{\tiny \mono{CurrentLimiters.ClampOrVirtualResistor} in Dymola}
+\column{0.48\textwidth}
+\small
+\[ I=\frac{E\angle\delta-V\angle\theta}{R_a+jX_L} \]
+\begin{whybox}[Clamp (PSS/E REGFMA1)]
+If $|I|>I_{max}$: keep the angle of $I$, set $|I|=I_{max}$, and recompute the source voltage $E=V+(R_a+jX_L)I$. Back to droop control when $|I|<I_{max}$.
+\end{whybox}
+\begin{whybox}[Virtual resistor (Du 2024)]
+Adds a resistance in series that grows with the overcurrent; an extra option, not in PSS/E.
+\end{whybox}
+\begin{notebox}[Why it matters]
+Inverters cannot carry machine-like fault currents (typically $\le$ 2 pu); the limiter sets the fault behaviour.
+\end{notebox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{OpenIPSL Implementation: Organization and Variants}{\mono{OpenIPSL.Electrical.GFCs.GFMs.REGFMA1} (L. Vanfretti), built step by step}
+\centering
+\fig[width=0.97\linewidth]{c_variants.png}\\
+{\tiny Dymola icons of the six variants: the shade darkens as features are added; the all-options model \mono{REGFMA1} is white.}
+\vspace{3pt}
+\scriptsize
+\stripes\begin{tabularx}{\textwidth}{L{2.6cm} L{2.4cm} Y}
+\hdr \thd{Variant} & \thd{P and Q limiters} & \thd{Fault current limiter}\\
+\mono{Light} & no & none\\
+\mono{PQLims} & yes & none\\
+\mono{PQLimsAndClamp} & yes & clamp (as PSS/E)\\
+\mono{PQLimsAndVR} & yes & virtual resistor\\
+\mono{PQLimsAndFCL} & yes & clamp or virtual resistor inside the voltage source\\
+\mono{REGFMA1} (recommended) & yes & replaceable: clamp (default), virtual resistor, either, none\\
+\end{tabularx}
+\end{frame}
+
+\begin{frame}{OpenIPSL Implementation: Structure and Tests}{Every component is tested before it is combined}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering
+\fig[width=\linewidth,height=4.3cm,keepaspectratio]{d_REGFMA1.png}\\
+{\tiny \mono{Variants.REGFMA1}: Q--V and P--f schemes drive the voltage source through the current limiter}
+\column{0.48\textwidth}
+\scriptsize
+\stripes\begin{tabular}{L{1.8cm} L{2.9cm}}
+\hdr \thd{Sub-package} & \thd{Contents}\\
+\mono{VoltageSources} & voltage behind impedance; with limiter; with virtual-resistor input\\
+\mono{Components} & droop schemes, P/Q limiters, current limiters\\
+\mono{Variants} & the six models\\
+\mono{Tests.GFCs...} & component tests, combining tests, PNNL validation\\
+\end{tabular}
+\vspace{3pt}
+\begin{whybox}[Test ladder]
+(1) each component alone; (2) components combined, not encapsulated; (3) the encapsulated variant; (4) PNNL validation cases. The QV scheme is tested once per VFlag/QVFlag setting.
+\end{whybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Validation Setup: PNNL Cases vs PSS/E}{\mono{OpenIPSL.Tests.GFCs.GFMs.REGFMA1.PNNL}}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\centering
+\fig[width=\linewidth,height=2.4cm,keepaspectratio]{d_PNNL_Base.png}\\
+{\tiny Two-bus network: inverter at bus 401, line, bus 601 played back (voltage and frequency)}
+\vspace{3pt}
+\begin{whybox}[Why]
+PNNL published PSS/E results for seven events. Reproducing them shows the OpenIPSL model behaves like the industry implementation, in steady state and in limits.
+\end{whybox}
+\column{0.56\textwidth}
+\scriptsize
+\stripes\begin{tabular}{c L{1.75cm} L{2.35cm} L{1.85cm}}
+\hdr \thd{\#} & \thd{Test} & \thd{Event (3 s)} & \thd{Expected limiter}\\
+1 & \mono{VoltStepDown} & V: 1.0 $\to$ 0.95 pu & not active\\
+2 & \mono{VoltStepUp} & V: 1.0 $\to$ 1.05 pu & not active\\
+3 & \mono{FreqStepDown} & f: 60 $\to$ 59.8 Hz & not active\\
+4 & \mono{FreqStepUp} & f: 60 $\to$ 60.2 Hz & not active\\
+5 & \mono{Fault01s} & 0.000434 pu, 0.1 s & 2 pu to 3.10 s\\
+6 & \mono{Fault05s} & 0.000434 pu, 0.5 s & 2 pu to 3.61 s\\
+7 & \mono{Fault05sHI} & 0.0139 pu, 0.5 s & 2 pu to 3.53 s\\
+\end{tabular}
+\vspace{3pt}
+\begin{expbox}[Compared signals (pu on 0.1 MVA)]
+P, Q, terminal voltage V, current magnitude $|I|$, speed deviation. Reference: PSS/E result from PNNL's release, played back in the test.
+\end{expbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Validation: Voltage Steps (Cases 1--2)}{Blue: OpenIPSL REGFM\_A1 \quad Red dashed: PSS/E}
+\begin{columns}[T]
+\column{0.262\textwidth}
+\plotcap{Step down: Q}\fig[width=\linewidth]{pnnl_VoltStepDown_Q.png}
+\plotcap{Step down: V}\fig[width=\linewidth]{pnnl_VoltStepDown_V.png}
+\column{0.262\textwidth}
+\plotcap{Step up: Q}\fig[width=\linewidth]{pnnl_VoltStepUp_Q.png}
+\plotcap{Step up: V}\fig[width=\linewidth]{pnnl_VoltStepUp_V.png}
+\column{0.42\textwidth}
+\begin{whybox}[What it checks]
+The Q--V droop, the voltage PI (VFlag = 1) and the Q limiter: to hold the terminal voltage after a 5\,\% grid step the inverter needs more reactive power than it may give.
+\end{whybox}
+\begin{expbox}
+Q moves from $-0.026$ pu until the Q limiter holds it at $Q_{max}=0.44$ (step down) or $Q_{min}=-0.44$ pu (step up); P returns to 0.6 pu.
+\end{expbox}
+\begin{resbox}
+Curves overlap. RMS error: Q $6.7\times10^{-3}$ / $7.3\times10^{-3}$, V $1.1\times10^{-3}$ pu. Largest error is timing: PSS/E steps at 3.003 s, the model at 3.000 s.
+\end{resbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Validation: Frequency Steps (Cases 3--4)}{Blue: OpenIPSL REGFM\_A1 \quad Red dashed: PSS/E}
+\begin{columns}[T]
+\column{0.262\textwidth}
+\plotcap{60 $\to$ 59.8 Hz: P}\fig[width=\linewidth]{pnnl_FreqStepDown_P.png}
+\plotcap{60 $\to$ 59.8 Hz: speed}\fig[width=\linewidth]{pnnl_FreqStepDown_w.png}
+\column{0.262\textwidth}
+\plotcap{60 $\to$ 60.2 Hz: P}\fig[width=\linewidth]{pnnl_FreqStepUp_P.png}
+\plotcap{60 $\to$ 60.2 Hz: speed}\fig[width=\linewidth]{pnnl_FreqStepUp_w.png}
+\column{0.42\textwidth}
+\begin{whybox}[What it checks]
+The P--f droop and the overload control: when the grid frequency changes, P must change by $\Delta P=\Delta f/(f_0\,m_p)$, within $[P_{min},P_{max}]$.
+\end{whybox}
+\begin{expbox}
+$\Delta f=\mp0.2$ Hz $\Rightarrow\Delta P=\pm0.33$ pu. Down: 0.6 $\to$ 0.93 asked, held at $P_{max}=0.90$. Up: 0.6 $\to$ 0.27 pu.
+\end{expbox}
+\begin{resbox}
+Down: peak 0.92, settles at 0.900 pu; up: 0.267 pu; as PSS/E. RMS error: P $1.4\times10^{-3}$ pu, speed $1.1\times10^{-5}$ pu.
+\end{resbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Validation: Fault 0.1 s (Case 5)}{Fault of 0.000434 pu at bus 401, 3.0--3.1 s; blue: OpenIPSL, red dashed: PSS/E}
+\begin{columns}[T]
+\column{0.262\textwidth}
+\plotcap{P}\fig[width=\linewidth]{pnnl_Fault01s_P.png}
+\plotcap{V}\fig[width=\linewidth]{pnnl_Fault01s_V.png}
+\column{0.262\textwidth}
+\plotcap{Q}\fig[width=\linewidth]{pnnl_Fault01s_Q.png}
+\plotcap{$|I|$}\fig[width=\linewidth]{pnnl_Fault01s_I.png}
+\column{0.42\textwidth}
+\begin{whybox}[What it checks]
+The fault current limiter (clamp): with the voltage near zero the droop would ask for a very large current; the clamp must hold $|I|=I_{max}=2$ pu.
+\end{whybox}
+\begin{expbox}
+$|I|=2$ pu during the fault until about 3.10 s, then recovery to the pre-fault point with PSS/E.
+\end{expbox}
+\begin{resbox}
+$|I|$ clamped at 2 pu as in PSS/E. RMS error: P $8.1\times10^{-3}$, Q $5.8\times10^{-3}$, V $1.4\times10^{-4}$, $|I|$ $7.6\times10^{-3}$ pu.
+\end{resbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Validation: Fault 0.5 s (Cases 6--7)}{Low-impedance (6) and higher-impedance (7) fault; blue: OpenIPSL, red dashed: PSS/E}
+\begin{columns}[T]
+\column{0.262\textwidth}
+\plotcap{Case 6: P}\fig[width=\linewidth]{pnnl_Fault05s_P.png}
+\plotcap{Case 6: $|I|$}\fig[width=\linewidth]{pnnl_Fault05s_I.png}
+\column{0.262\textwidth}
+\plotcap{Case 7: P}\fig[width=\linewidth]{pnnl_Fault05sHI_P.png}
+\plotcap{Case 7: $|I|$}\fig[width=\linewidth]{pnnl_Fault05sHI_I.png}
+\column{0.42\textwidth}
+\begin{whybox}[What it checks]
+A long fault: the clamp acts for 0.5 s and the angle keeps moving; after clearing the droop must resynchronise. Case 7 leaves more voltage at the terminal.
+\end{whybox}
+\begin{expbox}
+$|I|=2$ pu until about 3.61 s (case 6) and 3.53 s (case 7); a power swing after clearing, then the pre-fault point.
+\end{expbox}
+\begin{resbox}
+Same clamp times and swing. RMS error: P $6.9\times10^{-3}$ / $5.1\times10^{-3}$ pu, $|I|$ $6.6\times10^{-3}$ / $4.4\times10^{-3}$ pu.
+\end{resbox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Validation Summary: All Seven PNNL Cases}{RMS error of OpenIPSL vs PSS/E, pu on 0.1 MVA}
+\centering
+\small
+\stripes\begin{tabular}{c l c c c c c}
+\hdr \thd{\#} & \thd{Test} & \thd{P} & \thd{Q} & \thd{V} & \thd{$|I|$} & \thd{Speed}\\
+1 & \mono{VoltStepDown} & $4.3\!\times\!10^{-4}$ & $6.7\!\times\!10^{-3}$ & $1.1\!\times\!10^{-3}$ & $2.3\!\times\!10^{-3}$ & $2.2\!\times\!10^{-6}$\\
+2 & \mono{VoltStepUp}   & $5.5\!\times\!10^{-4}$ & $7.3\!\times\!10^{-3}$ & $1.1\!\times\!10^{-3}$ & $8.1\!\times\!10^{-4}$ & $2.7\!\times\!10^{-6}$\\
+3 & \mono{FreqStepDown} & $1.4\!\times\!10^{-3}$ & $3.6\!\times\!10^{-4}$ & $8.3\!\times\!10^{-6}$ & $1.4\!\times\!10^{-3}$ & $1.1\!\times\!10^{-5}$\\
+4 & \mono{FreqStepUp}   & $1.4\!\times\!10^{-3}$ & $3.4\!\times\!10^{-4}$ & $7.1\!\times\!10^{-6}$ & $1.4\!\times\!10^{-3}$ & $1.1\!\times\!10^{-5}$\\
+5 & \mono{Fault01s}     & $8.1\!\times\!10^{-3}$ & $5.8\!\times\!10^{-3}$ & $1.4\!\times\!10^{-4}$ & $7.6\!\times\!10^{-3}$ & $2.9\!\times\!10^{-4}$\\
+6 & \mono{Fault05s}     & $6.9\!\times\!10^{-3}$ & $5.8\!\times\!10^{-3}$ & $1.4\!\times\!10^{-4}$ & $6.6\!\times\!10^{-3}$ & $1.9\!\times\!10^{-4}$\\
+7 & \mono{Fault05sHI}   & $5.1\!\times\!10^{-3}$ & $4.2\!\times\!10^{-3}$ & $1.1\!\times\!10^{-4}$ & $4.4\!\times\!10^{-3}$ & $1.9\!\times\!10^{-4}$\\
+\end{tabular}
+\vspace{6pt}
+\begin{columns}[T]
+\column{0.32\textwidth}
+\begin{resbox}[Steady state]
+Error $\le2\times10^{-5}$ pu for all cases and signals: the initialization matches PSS/E.
+\end{resbox}
+\column{0.32\textwidth}
+\begin{resbox}[Dynamics]
+RMS error $\le8\times10^{-3}$ pu over each event window.
+\end{resbox}
+\column{0.32\textwidth}
+\begin{notebox}[Largest differences]
+3 ms step timing in cases 1--4; first 0.2 s after clearing in cases 5--7, about PSS/E's own step-size effect.
+\end{notebox}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\renewcommand{\sectionblurb}{What is validated, what is checked for consistency, and what comes next}
+\section{Validation Status and Next Steps}
+
+\begin{frame}{Validation Status}{Validate what can be validated; consistency checks for what only this library models}
+\scriptsize
+\stripes\begin{tabularx}{\textwidth}{L{2.4cm} L{2.3cm} Y L{3.3cm}}
+\hdr \thd{Model} & \thd{Done} & \thd{How} & \thd{Next validation}\\
+REGFM\_A1 & \textcolor{okgreen}{\textbf{Validated}} & PNNL PSS/E cases 1--7 & PSCAD comparison\\
+SHAF25 shaft & \textcolor{okgreen}{\textbf{Modes = paper}} & Linearized modes vs FBM (0.02\,\%) & PSS/E SHAF25 time response\\
+GENDCO & \todo{Consistency} & Same steady state as GENROU; DC-offset torque & PSS/E GENDCO on FBM case 1-T\\
+Generator rotor & \todo{Consistency} & Analytic swing equation; split $\to$ one inertia; torque = PMECH & FBM shaft torques vs paper\\
+Generator unit & \todo{Consistency} & FBM case 1-T step by step & PSCAD/EMTP benchmark torques\\
+Data center loads & \todo{Consistency} & Separate vs lumped site; single loads; pulse shape & PNNL EMT large-load cases\\
+\end{tabularx}
+\vspace{5pt}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{whybox}[Formal validation]
+Same model as in a reference tool $\Rightarrow$ same answer (REGFM\_A1, GENDCO, SHAF25 at the start point).
+\end{whybox}
+\column{0.48\textwidth}
+\begin{whybox}[Consistency check]
+Where this library models more (exciter mass at its true position, split rotor), the answer \textbf{should} differ; we show it differs in the expected way.
+\end{whybox}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Next Steps}{Finish Task 1, then build the microgrid}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\footnotesize
+\stripes\begin{tabular}{L{4.8cm} L{1.75cm}}
+\hdr \thd{Item} & \thd{Target}\\
+Task 1 report: models, tests, repository & 12/15/2026\\
+GENDCO and SHAF25 against PSS/E (FBM case 1-T) & Dec 2026\\
+REGFM\_A1 with the data center (grid-connected and islanded) & Dec 2026\\
+REGFM\_A1 comparison with PSCAD & Jan 2027\\
+REGFM\_B1 (virtual synchronous machine) & Spring 2027\\
+Dynamic lines (network resonance) & Spring 2027\\
+DC-link dynamics of the converters & Spring 2027\\
+Task 2: microgrid assembly and studies & Spring 2027\\
+\end{tabular}
+\column{0.47\textwidth}
+\begin{whybox}[Validation plan]
+\begin{enumerate}
+  \item PSS/E: GENDCO, SHAF25 and IEEET1/GGOV1 on FBM case 1-T.
+  \item PSCAD/EMTP: shaft torques and torsional frequencies (FBM).
+  \item PSCAD: REGFM\_A1 and the data center loads.
+  \item Consistency checks for the two-ended rotor and split rotor.
+\end{enumerate}
+\end{whybox}
+\begin{notebox}[Publications]
+REGFM\_A1 open-source validated model (IEEE conference) and modeling framework (International Modelica Conference).
+\end{notebox}
+\end{columns}
+\end{frame}
+
+\rpiendpage
+
+\end{document}
